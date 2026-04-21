@@ -24,11 +24,11 @@
   --space-9: 4.2rem;
   --space-10: 5.4rem;
 
-  --radius-sm: 0.6rem;
-  --radius-md: 1rem;
-  --radius-lg: 1.4rem;
-  --radius-xl: 2rem;
-  --radius-control: 1.08rem;
+  --radius-sm: 0.52rem;
+  --radius-md: 0.82rem;
+  --radius-lg: 1.08rem;
+  --radius-xl: 1.38rem;
+  --radius-control: 0.96rem;
   --radius-round: 999px;
 
   --shadow-soft: 0 20px 48px rgba(22, 22, 24, 0.08);
@@ -36,7 +36,7 @@
 
   --color-shell: #f2eee7;
   --color-panel: rgba(255, 255, 255, 0.72);
-  --color-panel-strong: rgba(252, 250, 246, 0.94);
+  --color-panel-strong: #fcfaf6;
   --color-panel-tinted: rgba(231, 221, 210, 0.72);
   --color-text-strong: #1f1b17;
   --color-text: #302820;

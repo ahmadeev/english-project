@@ -23,6 +23,19 @@ export function Dialog({
       return
     }
 
+    const previousBodyOverflow = document.body.style.overflow
+    const previousBodyPaddingRight = document.body.style.paddingRight
+    const previousHtmlOverflow = document.documentElement.style.overflow
+    const scrollbarWidth =
+      window.innerWidth - document.documentElement.clientWidth
+
+    document.body.style.overflow = 'hidden'
+    document.documentElement.style.overflow = 'hidden'
+
+    if (scrollbarWidth > 0) {
+      document.body.style.paddingRight = `${scrollbarWidth}px`
+    }
+
     function handleEscape(event: KeyboardEvent) {
       if (event.key === 'Escape') {
         onClose()
@@ -33,6 +46,9 @@ export function Dialog({
 
     return () => {
       window.removeEventListener('keydown', handleEscape)
+      document.body.style.overflow = previousBodyOverflow
+      document.body.style.paddingRight = previousBodyPaddingRight
+      document.documentElement.style.overflow = previousHtmlOverflow
     }
   }, [isOpen, onClose])
 

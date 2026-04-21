@@ -31,13 +31,21 @@ export function TeamsTable({
         <thead>
           <tr>
             <th>
-              <Button onClick={() => onSortChange('name')} size="sm" variant="ghost">
+              <Button
+                className="teams-table__heading-button"
+                onClick={() => onSortChange('name')}
+                size="sm"
+                variant="ghost"
+              >
                 Team
               </Button>
             </th>
-            <th>Lead</th>
+            <th>
+              <span className="teams-table__heading-text">Lead</span>
+            </th>
             <th>
               <Button
+                className="teams-table__heading-button"
                 onClick={() => onSortChange('velocity')}
                 size="sm"
                 variant="ghost"
@@ -47,6 +55,7 @@ export function TeamsTable({
             </th>
             <th>
               <Button
+                className="teams-table__heading-button"
                 onClick={() => onSortChange('completionRate')}
                 size="sm"
                 variant="ghost"
@@ -56,6 +65,7 @@ export function TeamsTable({
             </th>
             <th>
               <Button
+                className="teams-table__heading-button"
                 onClick={() => onSortChange('cycleTime')}
                 size="sm"
                 variant="ghost"
@@ -63,7 +73,9 @@ export function TeamsTable({
                 Cycle time
               </Button>
             </th>
-            <th>Signal</th>
+            <th>
+              <span className="teams-table__heading-text">Signal</span>
+            </th>
           </tr>
         </thead>
         <tbody>

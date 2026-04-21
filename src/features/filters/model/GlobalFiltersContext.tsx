@@ -33,7 +33,14 @@ export function GlobalFiltersProvider({
   const setTimePreset = useCallback((preset: GlobalFiltersState['timeRange']['preset']) => {
     setFilters((currentFilters) => ({
       ...currentFilters,
-      timeRange: resolveTimeRange(preset, null, null),
+      timeRange:
+        preset === 'custom'
+          ? {
+              preset: 'custom',
+              from: currentFilters.timeRange.from,
+              to: currentFilters.timeRange.to,
+            }
+          : resolveTimeRange(preset, null, null),
     }))
   }, [])
 

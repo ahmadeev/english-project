@@ -4,6 +4,9 @@
 }
 
 .lineChart__plot {
+  display: grid;
+  min-height: 15rem;
+  align-items: center;
   overflow: hidden;
   border: 1px solid rgba(73, 52, 38, 0.08);
   border-radius: calc(var(--radius-lg) - 0.1rem);
@@ -15,7 +18,8 @@
 
 .lineChart__canvas {
   width: 100%;
-  height: clamp(11rem, 26vw, 13.5rem);
+  height: 100%;
+  min-height: 13.75rem;
   overflow: hidden;
 }
 

@@ -19,7 +19,7 @@
   gap: var(--space-5);
   align-content: start;
   border: 1px solid var(--color-border-strong);
-  border-radius: calc(var(--radius-xl) + 0.2rem);
+  border-radius: var(--radius-xl);
   background:
     linear-gradient(180deg, rgba(255, 255, 255, 0.7), rgba(255, 255, 255, 0.5)),
     radial-gradient(circle at top, rgba(181, 88, 57, 0.14), transparent 54%);

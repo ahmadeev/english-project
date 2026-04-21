@@ -14,7 +14,7 @@
   overflow: auto;
   border: 1px solid var(--color-border-strong);
   border-radius: var(--radius-xl);
-  background: var(--color-panel-strong);
+  background: #fcfaf6;
   box-shadow: var(--shadow-strong);
   padding: var(--space-6);
 }
