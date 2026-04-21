@@ -5,7 +5,7 @@ import { AppProviders } from './app/providers/AppProviders.tsx'
 import './index.css'
 
 function shouldEnableMocking() {
-  return import.meta.env.VITE_USE_MSW !== 'false'
+  return import.meta.env.DEV && import.meta.env.VITE_USE_MSW !== 'false'
 }
 
 async function bootstrap() {
