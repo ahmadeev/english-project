@@ -1,11 +1,12 @@
 .textInput {
   width: 100%;
-  min-height: 3rem;
+  min-height: 2.95rem;
   border: 1px solid var(--color-border-strong);
-  border-radius: var(--radius-round);
-  background: rgba(255, 255, 255, 0.78);
+  border-radius: var(--radius-control);
+  background: rgba(255, 255, 255, 0.82);
   color: var(--color-text-strong);
   padding: 0 var(--space-4);
+  box-shadow: 0 8px 22px rgba(27, 22, 18, 0.04);
 }
 
 .textInput_invalid {

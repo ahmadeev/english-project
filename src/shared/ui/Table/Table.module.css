@@ -1,17 +1,25 @@
 .table__shell {
+  overflow: hidden;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-xl);
+  background: rgba(255, 255, 255, 0.66);
+  box-shadow: var(--shadow-soft);
   overflow-x: auto;
 }
 
 .table {
   width: 100%;
+  min-width: 44rem;
   border-collapse: collapse;
+  table-layout: fixed;
 }
 
 .table th,
 .table td {
   border-bottom: 1px solid var(--color-border);
-  padding: var(--space-3) var(--space-2);
+  padding: 0.92rem var(--space-2);
   text-align: left;
+  vertical-align: top;
 }
 
 .table th {
@@ -19,4 +27,8 @@
   font-size: var(--font-size-0);
   letter-spacing: 0.16em;
   text-transform: uppercase;
+}
+
+.table tbody tr:last-child td {
+  border-bottom: 0;
 }

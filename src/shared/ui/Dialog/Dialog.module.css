@@ -10,6 +10,8 @@
 
 .dialog__panel {
   width: min(100%, 40rem);
+  max-height: min(88vh, 48rem);
+  overflow: auto;
   border: 1px solid var(--color-border-strong);
   border-radius: var(--radius-xl);
   background: var(--color-panel-strong);

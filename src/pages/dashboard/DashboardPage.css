@@ -1,14 +1,21 @@
 .dashboard-page {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 22rem;
-  gap: var(--space-5);
+  grid-template-columns: minmax(0, 1fr) minmax(17.5rem, 21rem);
+  align-items: start;
+  gap: var(--space-4);
+  max-width: 78rem;
 }
 
 .dashboard-page__main,
 .dashboard-page__side,
 .dashboard-page__secondary {
   display: grid;
-  gap: var(--space-4);
+  gap: var(--space-3);
+}
+
+.dashboard-page__side {
+  position: sticky;
+  top: var(--space-5);
 }
 
 .dashboard-page__secondary {
@@ -18,6 +25,10 @@
 @media (max-width: 1100px) {
   .dashboard-page {
     grid-template-columns: 1fr;
+  }
+
+  .dashboard-page__side {
+    position: static;
   }
 }
 

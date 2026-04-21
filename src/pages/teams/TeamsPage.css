@@ -1,19 +1,40 @@
 .teams-page {
   display: grid;
-  gap: var(--space-4);
+  gap: var(--space-3);
+  max-width: 78rem;
 }
 
-.teams-page__controls,
+.teams-page__controls {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: end;
+  gap: var(--space-3);
+}
+
 .teams-page__actions,
 .teams-page__pagination {
   display: flex;
   flex-wrap: wrap;
   gap: var(--space-3);
   align-items: center;
-  justify-content: space-between;
+}
+
+.teams-page__actions {
+  justify-content: flex-start;
+}
+
+.teams-page__pagination {
+  justify-content: flex-start;
+  padding-inline: var(--space-1);
 }
 
 .teams-page__pagination span {
   color: var(--color-text-muted);
   font-size: var(--font-size-1);
+}
+
+@media (max-width: 780px) {
+  .teams-page__controls {
+    grid-template-columns: 1fr;
+  }
 }

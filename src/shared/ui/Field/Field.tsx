@@ -10,7 +10,7 @@ interface FieldProps {
 
 export function Field({ children, hint, invalid = false, label }: FieldProps) {
   return (
-    <label className={styles.field}>
+    <div className={styles.field}>
       <span className={styles.field__label}>{label}</span>
       {children}
       {hint ? (
@@ -20,6 +20,6 @@ export function Field({ children, hint, invalid = false, label }: FieldProps) {
           {hint}
         </span>
       ) : null}
-    </label>
+    </div>
   )
 }

@@ -1,12 +1,19 @@
 .team-details-page {
   display: grid;
-  gap: var(--space-4);
+  gap: var(--space-3);
+  max-width: 74rem;
 }
 
 .team-details-page__controls {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-4);
+  display: grid;
+  grid-template-columns: minmax(14rem, 20rem) auto;
   align-items: end;
-  justify-content: space-between;
+  justify-content: start;
+  gap: var(--space-3);
+}
+
+@media (max-width: 720px) {
+  .team-details-page__controls {
+    grid-template-columns: 1fr;
+  }
 }

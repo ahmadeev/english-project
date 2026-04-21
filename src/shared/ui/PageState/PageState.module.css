@@ -1,6 +1,7 @@
 .pageState {
   display: grid;
   gap: var(--space-3);
+  max-width: 38rem;
 }
 
 .pageState__eyebrow {

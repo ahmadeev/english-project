@@ -2,7 +2,7 @@
   border: 1px solid var(--color-border);
   border-radius: var(--radius-xl);
   box-shadow: var(--shadow-soft);
-  padding: var(--space-5);
+  padding: var(--space-4);
 }
 
 .card_tone_default {

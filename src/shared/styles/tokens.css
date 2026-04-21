@@ -28,6 +28,7 @@
   --radius-md: 1rem;
   --radius-lg: 1.4rem;
   --radius-xl: 2rem;
+  --radius-control: 1.08rem;
   --radius-round: 999px;
 
   --shadow-soft: 0 20px 48px rgba(22, 22, 24, 0.08);
@@ -52,6 +53,7 @@
 
   --z-index-overlay: 1000;
   --z-index-dialog: 1100;
+  --z-index-floating: 900;
 
   --duration-fast: 160ms ease;
   --duration-medium: 280ms ease;

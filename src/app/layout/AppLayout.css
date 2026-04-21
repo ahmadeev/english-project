@@ -1,36 +1,47 @@
 .app-layout {
+  width: min(100%, 104rem);
+  margin: 0 auto;
   display: grid;
-  grid-template-columns: 18rem minmax(0, 1fr);
-  min-height: 100vh;
+  grid-template-columns: minmax(16rem, 20rem) minmax(0, 1fr);
+  gap: var(--space-5);
+  padding: var(--space-5);
+  align-items: start;
 }
 
 .app-layout__sidebar {
+  min-width: 0;
+}
+
+.app-layout__sidebar-panel {
   position: sticky;
-  top: 0;
-  display: flex;
-  min-height: 100vh;
-  flex-direction: column;
-  justify-content: space-between;
-  border-right: 1px solid var(--color-border-strong);
+  top: var(--space-5);
+  display: grid;
+  gap: var(--space-5);
+  align-content: start;
+  border: 1px solid var(--color-border-strong);
+  border-radius: calc(var(--radius-xl) + 0.2rem);
   background:
-    linear-gradient(180deg, rgba(255, 255, 255, 0.68), rgba(255, 255, 255, 0.4)),
-    radial-gradient(circle at top, rgba(181, 88, 57, 0.16), transparent 52%);
-  padding: var(--space-8) var(--space-5);
+    linear-gradient(180deg, rgba(255, 255, 255, 0.7), rgba(255, 255, 255, 0.5)),
+    radial-gradient(circle at top, rgba(181, 88, 57, 0.14), transparent 54%);
+  padding: var(--space-5);
+  box-shadow: var(--shadow-soft);
   backdrop-filter: blur(18px);
 }
 
 .app-layout__brand,
 .app-layout__headline,
-.app-layout__sidebar-footer {
+.app-layout__sidebar-footer,
+.app-layout__sidebar-copy,
+.app-layout__performance {
   display: grid;
-  gap: var(--space-3);
+  gap: var(--space-2);
 }
 
 .app-layout__brand-mark {
   margin: 0;
   color: var(--color-text-strong);
   font-family: var(--font-family-display);
-  font-size: clamp(2.2rem, 4vw, 3rem);
+  font-size: clamp(2rem, 4vw, 2.7rem);
   letter-spacing: 0.08em;
   text-transform: uppercase;
 }
@@ -45,17 +56,21 @@
 
 .app-layout__nav {
   display: grid;
+  gap: var(--space-2);
+}
+
+.app-layout__sidebar-section {
+  display: grid;
   gap: var(--space-3);
-  margin-top: var(--space-10);
 }
 
 .app-layout__nav-link {
   display: grid;
   gap: var(--space-1);
   border: 1px solid transparent;
-  border-radius: var(--radius-lg);
+  border-radius: calc(var(--radius-lg) - 0.1rem);
   color: var(--color-text);
-  padding: var(--space-4);
+  padding: var(--space-3) var(--space-4);
   text-decoration: none;
   transition:
     border-color var(--duration-fast),
@@ -93,57 +108,68 @@
 .app-layout__sidebar-value {
   color: var(--color-text-strong);
   font-family: var(--font-family-display);
-  font-size: var(--font-size-4);
+  font-size: var(--font-size-3);
 }
 
 .app-layout__main {
-  display: grid;
-  gap: var(--space-6);
   min-width: 0;
-  padding: var(--space-7);
+}
+
+.app-layout__main-shell {
+  display: grid;
+  gap: var(--space-4);
+  width: min(100%, 78rem);
 }
 
 .app-layout__header {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  gap: var(--space-5);
+  display: grid;
+  gap: var(--space-3);
+  align-content: start;
+  min-height: unset;
 }
 
 .app-layout__title {
   margin: 0;
   color: var(--color-text-strong);
   font-family: var(--font-family-display);
-  font-size: clamp(2.5rem, 6vw, 4.2rem);
+  font-size: clamp(2.3rem, 5vw, 3.8rem);
   font-weight: 600;
   line-height: 0.96;
 }
 
-.app-layout__controls {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: flex-start;
-  justify-content: flex-end;
+.app-layout__description {
+  max-width: 46rem;
+}
+
+.app-layout__settings {
+  display: grid;
   gap: var(--space-3);
+}
+
+.app-layout__performance {
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  background: rgba(255, 255, 255, 0.44);
+  padding: var(--space-3);
+}
+
+.app-layout__filters,
+.app-layout__content {
+  width: min(100%, 78rem);
 }
 
 @media (max-width: 960px) {
   .app-layout {
     grid-template-columns: 1fr;
+    gap: var(--space-4);
+    padding: var(--space-4);
   }
 
-  .app-layout__sidebar {
+  .app-layout__sidebar-panel {
     position: static;
-    min-height: auto;
-    gap: var(--space-5);
   }
 
   .app-layout__nav {
     grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr));
-    margin-top: 0;
-  }
-
-  .app-layout__main {
-    padding: var(--space-5);
   }
 }

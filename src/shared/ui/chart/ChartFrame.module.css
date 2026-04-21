@@ -1,13 +1,14 @@
 .chartFrame {
   display: grid;
-  gap: var(--space-4);
+  gap: var(--space-3);
+  overflow: hidden;
 }
 
 .chartFrame__header {
   display: flex;
   flex-wrap: wrap;
   justify-content: space-between;
-  gap: var(--space-3);
+  gap: var(--space-2);
 }
 
 .chartFrame__eyebrow {
@@ -27,7 +28,7 @@
 
 .chartFrame__description {
   margin: 0;
-  max-width: 22rem;
+  max-width: 18rem;
   color: var(--color-text-muted);
   font-size: var(--font-size-1);
   line-height: 1.6;

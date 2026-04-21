@@ -1,6 +1,6 @@
 .barChart {
   display: grid;
-  gap: var(--space-3);
+  gap: var(--space-2);
 }
 
 .barChart__item {
@@ -21,7 +21,7 @@
 }
 
 .barChart__rail {
-  height: 0.7rem;
+  height: 0.6rem;
   border-radius: var(--radius-round);
   background: rgba(48, 40, 32, 0.1);
   overflow: hidden;
