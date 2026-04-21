@@ -1,0 +1,20 @@
+.select {
+  width: 100%;
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-round);
+  background: rgba(255, 255, 255, 0.78);
+  color: var(--color-text-strong);
+  padding: 0 var(--space-4);
+}
+
+.select_size_sm {
+  min-height: 2.25rem;
+}
+
+.select_size_md {
+  min-height: 3rem;
+}
+
+.select_invalid {
+  border-color: var(--color-danger);
+}

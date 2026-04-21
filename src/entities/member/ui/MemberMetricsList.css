@@ -1,0 +1,78 @@
+.member-metrics-list {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.member-metrics-list__card {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.member-metrics-list__card_active {
+  border-color: var(--color-accent);
+}
+
+.member-metrics-list__header,
+.member-metrics-list__footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+.member-metrics-list__identity {
+  display: flex;
+  gap: var(--space-3);
+  align-items: center;
+}
+
+.member-metrics-list__identity div {
+  display: grid;
+  gap: var(--space-1);
+}
+
+.member-metrics-list__identity span:last-child,
+.member-metrics-list__footer p {
+  color: var(--color-text-muted);
+  font-size: var(--font-size-1);
+}
+
+.member-metrics-list__avatar {
+  display: grid;
+  place-items: center;
+  width: 2.7rem;
+  height: 2.7rem;
+  border-radius: 50%;
+  background: rgba(181, 88, 57, 0.14);
+  color: var(--color-accent-strong);
+  font-family: var(--font-family-display);
+}
+
+.member-metrics-list__risk {
+  color: var(--color-text-subtle);
+  font-size: var(--font-size-0);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.member-metrics-list__metrics {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(8rem, 1fr));
+  gap: var(--space-3);
+}
+
+.member-metrics-list__metrics div {
+  display: grid;
+  gap: var(--space-1);
+}
+
+.member-metrics-list__metrics span {
+  color: var(--color-text-subtle);
+  font-size: var(--font-size-0);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.member-metrics-list__footer p {
+  margin: 0;
+}

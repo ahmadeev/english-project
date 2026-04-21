@@ -1,0 +1,19 @@
+.teams-page {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.teams-page__controls,
+.teams-page__actions,
+.teams-page__pagination {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  align-items: center;
+  justify-content: space-between;
+}
+
+.teams-page__pagination span {
+  color: var(--color-text-muted);
+  font-size: var(--font-size-1);
+}

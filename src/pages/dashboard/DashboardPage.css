@@ -1,0 +1,28 @@
+.dashboard-page {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 22rem;
+  gap: var(--space-5);
+}
+
+.dashboard-page__main,
+.dashboard-page__side,
+.dashboard-page__secondary {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.dashboard-page__secondary {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+@media (max-width: 1100px) {
+  .dashboard-page {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 720px) {
+  .dashboard-page__secondary {
+    grid-template-columns: 1fr;
+  }
+}

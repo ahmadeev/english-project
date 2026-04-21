@@ -1,0 +1,18 @@
+.activity-timeline__ledger {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(6rem, 1fr));
+  gap: var(--space-2);
+}
+
+.activity-timeline__ledger-item {
+  display: grid;
+  gap: var(--space-1);
+  border-top: 1px solid var(--color-border);
+  padding-top: var(--space-2);
+  color: var(--color-text-muted);
+  font-size: var(--font-size-1);
+}
+
+.activity-timeline__ledger-item strong {
+  color: var(--color-text-strong);
+}

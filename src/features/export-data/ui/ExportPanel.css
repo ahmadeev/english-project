@@ -1,0 +1,66 @@
+.export-panel {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.export-panel__header {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+.export-panel__eyebrow {
+  margin: 0 0 var(--space-1);
+  color: var(--color-text-subtle);
+  font-size: var(--font-size-0);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.export-panel__title,
+.export-panel__history-title {
+  margin: 0;
+  color: var(--color-text-strong);
+  font-family: var(--font-family-display);
+  font-size: var(--font-size-4);
+}
+
+.export-panel__teams {
+  display: grid;
+  gap: var(--space-2);
+}
+
+.export-panel__team-option {
+  display: flex;
+  gap: var(--space-2);
+  align-items: center;
+  color: var(--color-text);
+}
+
+.export-panel__restricted {
+  margin: 0;
+  color: var(--color-warning);
+  font-size: var(--font-size-1);
+}
+
+.export-panel__success {
+  margin: 0;
+  color: var(--color-success);
+  font-size: var(--font-size-1);
+}
+
+.export-panel__history-list {
+  display: grid;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.export-panel__history-list li {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-3);
+  color: var(--color-text-muted);
+  font-size: var(--font-size-1);
+}

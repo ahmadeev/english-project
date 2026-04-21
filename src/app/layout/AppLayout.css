@@ -1,0 +1,149 @@
+.app-layout {
+  display: grid;
+  grid-template-columns: 18rem minmax(0, 1fr);
+  min-height: 100vh;
+}
+
+.app-layout__sidebar {
+  position: sticky;
+  top: 0;
+  display: flex;
+  min-height: 100vh;
+  flex-direction: column;
+  justify-content: space-between;
+  border-right: 1px solid var(--color-border-strong);
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.68), rgba(255, 255, 255, 0.4)),
+    radial-gradient(circle at top, rgba(181, 88, 57, 0.16), transparent 52%);
+  padding: var(--space-8) var(--space-5);
+  backdrop-filter: blur(18px);
+}
+
+.app-layout__brand,
+.app-layout__headline,
+.app-layout__sidebar-footer {
+  display: grid;
+  gap: var(--space-3);
+}
+
+.app-layout__brand-mark {
+  margin: 0;
+  color: var(--color-text-strong);
+  font-family: var(--font-family-display);
+  font-size: clamp(2.2rem, 4vw, 3rem);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.app-layout__brand-note,
+.app-layout__description,
+.app-layout__sidebar-note {
+  margin: 0;
+  color: var(--color-text-muted);
+  line-height: 1.6;
+}
+
+.app-layout__nav {
+  display: grid;
+  gap: var(--space-3);
+  margin-top: var(--space-10);
+}
+
+.app-layout__nav-link {
+  display: grid;
+  gap: var(--space-1);
+  border: 1px solid transparent;
+  border-radius: var(--radius-lg);
+  color: var(--color-text);
+  padding: var(--space-4);
+  text-decoration: none;
+  transition:
+    border-color var(--duration-fast),
+    background-color var(--duration-fast),
+    transform var(--duration-fast);
+}
+
+.app-layout__nav-link:hover,
+.app-layout__nav-link:focus-visible {
+  border-color: var(--color-border-strong);
+  background: rgba(255, 255, 255, 0.52);
+  transform: translateX(0.18rem);
+}
+
+.app-layout__nav-link_active {
+  border-color: var(--color-accent);
+  background: linear-gradient(
+    135deg,
+    rgba(181, 88, 57, 0.14),
+    rgba(255, 255, 255, 0.72)
+  );
+  box-shadow: var(--shadow-soft);
+}
+
+.app-layout__nav-eyebrow,
+.app-layout__sidebar-caption,
+.app-layout__eyebrow {
+  color: var(--color-text-subtle);
+  font-size: var(--font-size-0);
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.app-layout__nav-label,
+.app-layout__sidebar-value {
+  color: var(--color-text-strong);
+  font-family: var(--font-family-display);
+  font-size: var(--font-size-4);
+}
+
+.app-layout__main {
+  display: grid;
+  gap: var(--space-6);
+  min-width: 0;
+  padding: var(--space-7);
+}
+
+.app-layout__header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--space-5);
+}
+
+.app-layout__title {
+  margin: 0;
+  color: var(--color-text-strong);
+  font-family: var(--font-family-display);
+  font-size: clamp(2.5rem, 6vw, 4.2rem);
+  font-weight: 600;
+  line-height: 0.96;
+}
+
+.app-layout__controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: flex-end;
+  gap: var(--space-3);
+}
+
+@media (max-width: 960px) {
+  .app-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .app-layout__sidebar {
+    position: static;
+    min-height: auto;
+    gap: var(--space-5);
+  }
+
+  .app-layout__nav {
+    grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr));
+    margin-top: 0;
+  }
+
+  .app-layout__main {
+    padding: var(--space-5);
+  }
+}

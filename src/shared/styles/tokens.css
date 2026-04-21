@@ -1,0 +1,58 @@
+:root {
+  --font-family-display: "Book Antiqua", "Palatino Linotype", serif;
+  --font-family-body: "Trebuchet MS", "Gill Sans", sans-serif;
+
+  --font-size-0: 0.72rem;
+  --font-size-1: 0.88rem;
+  --font-size-2: 1rem;
+  --font-size-3: 1.15rem;
+  --font-size-4: 1.36rem;
+  --font-size-5: 1.84rem;
+  --font-size-6: 2.8rem;
+
+  --line-height-tight: 1.1;
+  --line-height-copy: 1.6;
+
+  --space-1: 0.32rem;
+  --space-2: 0.56rem;
+  --space-3: 0.88rem;
+  --space-4: 1.12rem;
+  --space-5: 1.48rem;
+  --space-6: 1.92rem;
+  --space-7: 2.4rem;
+  --space-8: 3.2rem;
+  --space-9: 4.2rem;
+  --space-10: 5.4rem;
+
+  --radius-sm: 0.6rem;
+  --radius-md: 1rem;
+  --radius-lg: 1.4rem;
+  --radius-xl: 2rem;
+  --radius-round: 999px;
+
+  --shadow-soft: 0 20px 48px rgba(22, 22, 24, 0.08);
+  --shadow-strong: 0 24px 70px rgba(22, 22, 24, 0.16);
+
+  --color-shell: #f2eee7;
+  --color-panel: rgba(255, 255, 255, 0.72);
+  --color-panel-strong: rgba(252, 250, 246, 0.94);
+  --color-panel-tinted: rgba(231, 221, 210, 0.72);
+  --color-text-strong: #1f1b17;
+  --color-text: #302820;
+  --color-text-muted: #5e564c;
+  --color-text-subtle: #8a7f72;
+  --color-border: rgba(73, 52, 38, 0.12);
+  --color-border-strong: rgba(73, 52, 38, 0.22);
+  --color-accent: #b55839;
+  --color-accent-strong: #89412b;
+  --color-highlight: #d9b567;
+  --color-success: #2f6d55;
+  --color-warning: #9b6832;
+  --color-danger: #8c3734;
+
+  --z-index-overlay: 1000;
+  --z-index-dialog: 1100;
+
+  --duration-fast: 160ms ease;
+  --duration-medium: 280ms ease;
+}

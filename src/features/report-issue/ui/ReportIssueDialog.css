@@ -1,0 +1,41 @@
+.report-issue-dialog {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.report-issue-dialog__textarea {
+  width: 100%;
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-lg);
+  background: rgba(255, 255, 255, 0.78);
+  color: var(--color-text-strong);
+  padding: var(--space-3);
+  resize: vertical;
+}
+
+.report-issue-dialog__checkbox {
+  display: flex;
+  gap: var(--space-2);
+  align-items: center;
+  color: var(--color-text);
+}
+
+.report-issue-dialog__actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--space-2);
+}
+
+.report-issue-dialog__success,
+.report-issue-dialog__error {
+  margin: 0;
+  font-size: var(--font-size-1);
+}
+
+.report-issue-dialog__success {
+  color: var(--color-success);
+}
+
+.report-issue-dialog__error {
+  color: var(--color-danger);
+}

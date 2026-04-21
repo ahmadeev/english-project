@@ -1,0 +1,46 @@
+.teams-table {
+  display: grid;
+  gap: var(--space-3);
+}
+
+.teams-table__row {
+  cursor: pointer;
+  transition: background-color var(--duration-fast);
+}
+
+.teams-table__row:hover {
+  background: rgba(181, 88, 57, 0.08);
+}
+
+.teams-table__identity {
+  display: flex;
+  gap: var(--space-3);
+  align-items: center;
+}
+
+.teams-table__identity div {
+  display: grid;
+  gap: var(--space-1);
+}
+
+.teams-table__identity span:last-child {
+  color: var(--color-text-muted);
+  font-size: var(--font-size-1);
+}
+
+.teams-table__avatar {
+  display: grid;
+  place-items: center;
+  width: 2.4rem;
+  height: 2.4rem;
+  border-radius: 50%;
+  background: rgba(181, 88, 57, 0.14);
+  color: var(--color-accent-strong);
+  font-family: var(--font-family-display);
+}
+
+.teams-table__meta {
+  margin: 0;
+  color: var(--color-text-subtle);
+  font-size: var(--font-size-1);
+}

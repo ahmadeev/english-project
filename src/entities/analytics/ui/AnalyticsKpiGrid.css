@@ -1,0 +1,40 @@
+.analytics-kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr));
+  gap: var(--space-4);
+}
+
+.analytics-kpi-grid__card {
+  display: grid;
+  gap: var(--space-2);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-xl);
+  background: rgba(255, 255, 255, 0.66);
+  padding: var(--space-4);
+  box-shadow: var(--shadow-soft);
+}
+
+.analytics-kpi-grid__card_emphasis {
+  background:
+    linear-gradient(160deg, rgba(32, 28, 23, 0.96), rgba(82, 56, 43, 0.92));
+  color: #f5efe8;
+}
+
+.analytics-kpi-grid__label,
+.analytics-kpi-grid__trend {
+  margin: 0;
+  font-size: var(--font-size-0);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.analytics-kpi-grid__value {
+  font-family: var(--font-family-display);
+  font-size: clamp(1.6rem, 5vw, 2.6rem);
+}
+
+.analytics-kpi-grid__signal {
+  margin: 0;
+  font-size: var(--font-size-1);
+  line-height: 1.5;
+}

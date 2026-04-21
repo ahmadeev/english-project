@@ -1,0 +1,25 @@
+.pageState {
+  display: grid;
+  gap: var(--space-3);
+}
+
+.pageState__eyebrow {
+  margin: 0;
+  color: var(--color-text-subtle);
+  font-size: var(--font-size-0);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.pageState__title {
+  margin: 0;
+  color: var(--color-text-strong);
+  font-family: var(--font-family-display);
+  font-size: var(--font-size-5);
+}
+
+.pageState__description {
+  margin: 0;
+  color: var(--color-text-muted);
+  line-height: 1.6;
+}

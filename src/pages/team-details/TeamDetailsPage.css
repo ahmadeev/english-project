@@ -1,0 +1,12 @@
+.team-details-page {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.team-details-page__controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-4);
+  align-items: end;
+  justify-content: space-between;
+}
