@@ -23,7 +23,7 @@ jobs:
 
       - name: TypeScript check
         continue-on-error: true
-        run: npm tsc -b
+        run: npm run check
 
       - name: Build project for deploy
         run: npm run build
