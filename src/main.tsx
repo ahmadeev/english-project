@@ -4,8 +4,12 @@ import App from './App.tsx'
 import { AppProviders } from './app/providers/AppProviders.tsx'
 import './index.css'
 
+function shouldEnableMocking() {
+  return import.meta.env.DEV && import.meta.env.VITE_USE_MSW !== 'false'
+}
+
 async function bootstrap() {
-  if (import.meta.env.DEV && import.meta.env.VITE_USE_MSW === 'true') {
+  if (shouldEnableMocking()) {
     const { enableMocking } = await import('./mocks/browser.ts')
 
     await enableMocking()
