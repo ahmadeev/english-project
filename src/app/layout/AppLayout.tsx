@@ -1,7 +1,8 @@
+import { useState } from 'react'
 import { NavLink, Outlet, useLocation } from 'react-router-dom'
-import { RoleScopePanel } from '../../features/access-scope/ui/RoleScopePanel.tsx'
 import { GlobalFiltersBar } from '../../features/filters/ui/GlobalFiltersBar.tsx'
-import { PerformanceModeToggle } from '../../features/performance-mode/ui/PerformanceModeToggle.tsx'
+import { SystemSettingsDialog } from '../../features/system-settings/ui/SystemSettingsDialog.tsx'
+import { Button } from '../../shared/ui/Button/Button.tsx'
 import { NAVIGATION_ITEMS } from '../router/navigation.ts'
 import './AppLayout.css'
 
@@ -35,6 +36,7 @@ function getPageCopy(pathname: string) {
 export function AppLayout() {
   const location = useLocation()
   const copy = getPageCopy(location.pathname)
+  const [isSettingsDialogOpen, setIsSettingsDialogOpen] = useState(false)
 
   return (
     <div className="app-layout">
@@ -65,30 +67,16 @@ export function AppLayout() {
             ))}
           </nav>
 
-          <section className="app-layout__sidebar-section" aria-label="System controls">
-            <div className="app-layout__sidebar-copy">
-              <p className="app-layout__sidebar-caption">Settings</p>
-              <p className="app-layout__sidebar-note">
-                Secondary controls stay here so the main content flow remains focused.
-              </p>
-            </div>
-
-            <div className="app-layout__settings">
-              <div className="app-layout__performance">
-                <p className="app-layout__sidebar-caption">Rendering</p>
-                <PerformanceModeToggle />
-              </div>
-              <RoleScopePanel />
-            </div>
-          </section>
-
-          <div className="app-layout__sidebar-footer">
-            <p className="app-layout__sidebar-caption">Default range</p>
-            <strong className="app-layout__sidebar-value">Last 7 days</strong>
-            <p className="app-layout__sidebar-note">
-              Role-aware states are stubbed. Real authentication is out of scope in
-              MVP.
-            </p>
+          <div className="app-layout__sidebar-actions">
+            <Button
+              className="app-layout__settings-trigger"
+              onClick={() => {
+                setIsSettingsDialogOpen(true)
+              }}
+              variant="outline"
+            >
+              Settings & notes
+            </Button>
           </div>
         </div>
       </aside>
@@ -112,6 +100,13 @@ export function AppLayout() {
           </section>
         </div>
       </main>
+
+      <SystemSettingsDialog
+        isOpen={isSettingsDialogOpen}
+        onClose={() => {
+          setIsSettingsDialogOpen(false)
+        }}
+      />
     </div>
   )
 }

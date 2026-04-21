@@ -25,6 +25,14 @@ export function TeamsTable({
 }: TeamsTableProps) {
   const sortLabel = sortOrder === 'asc' ? 'ascending' : 'descending'
 
+  function getSortIndicator(field: TeamSortField) {
+    if (sortBy !== field) {
+      return '<>'
+    }
+
+    return sortOrder === 'asc' ? '^' : 'v'
+  }
+
   return (
     <div className="teams-table">
       <Table>
@@ -38,6 +46,9 @@ export function TeamsTable({
                 variant="ghost"
               >
                 Team
+                <span className="teams-table__heading-indicator" aria-hidden="true">
+                  {getSortIndicator('name')}
+                </span>
               </Button>
             </th>
             <th>
@@ -51,6 +62,9 @@ export function TeamsTable({
                 variant="ghost"
               >
                 Velocity
+                <span className="teams-table__heading-indicator" aria-hidden="true">
+                  {getSortIndicator('velocity')}
+                </span>
               </Button>
             </th>
             <th>
@@ -61,6 +75,9 @@ export function TeamsTable({
                 variant="ghost"
               >
                 Completion
+                <span className="teams-table__heading-indicator" aria-hidden="true">
+                  {getSortIndicator('completionRate')}
+                </span>
               </Button>
             </th>
             <th>
@@ -71,6 +88,9 @@ export function TeamsTable({
                 variant="ghost"
               >
                 Cycle time
+                <span className="teams-table__heading-indicator" aria-hidden="true">
+                  {getSortIndicator('cycleTime')}
+                </span>
               </Button>
             </th>
             <th>

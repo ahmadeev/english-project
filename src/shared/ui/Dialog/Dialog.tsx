@@ -77,7 +77,13 @@ export function Dialog({
               <p className={styles.dialog__description}>{description}</p>
             ) : null}
           </div>
-          <Button onClick={onClose} size="sm" tone="neutral" variant="ghost">
+          <Button
+            className={styles.dialog__close}
+            onClick={onClose}
+            size="sm"
+            tone="neutral"
+            variant="ghost"
+          >
             Close
           </Button>
         </div>
