@@ -38,7 +38,7 @@ This is currently a frontend-first MVP with a mocked backend in browser dev mode
 
 - The app is structured as `app / pages / features / entities / shared / mocks`.
 - Mock API is implemented through MSW and a fake in-memory backend.
-- Browser mocks start in dev by default.
+- Browser mocks start by default in both dev and production builds.
 - To disable mocks explicitly:
   - `VITE_USE_MSW=false`
 - Main shell is implemented as:
@@ -151,6 +151,7 @@ This is currently a frontend-first MVP with a mocked backend in browser dev mode
 ## What Was Recently Fixed
 
 - MSW browser worker bootstrapping and worker file presence
+- MSW startup enabled outside dev-only mode for production-hosted frontend builds
 - floating contained sidebar instead of stretched full-height column
 - settings moved from main layout into a sidebar-triggered modal
 - modal background made fully opaque while keeping dim backdrop
