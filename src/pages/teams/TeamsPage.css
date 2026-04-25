@@ -2,21 +2,32 @@
   display: grid;
   gap: var(--space-3);
   max-width: 78rem;
+  align-content: start;
 }
 
 .teams-page__controls {
+  position: sticky;
+  top: var(--space-4);
+  z-index: 2;
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
   align-items: end;
   gap: var(--space-3);
+  background: var(--color-panel-strong);
 }
 
 .teams-page__actions,
-.teams-page__pagination {
+.teams-page__pagination,
+.teams-page__content {
   display: flex;
   flex-wrap: wrap;
   gap: var(--space-3);
   align-items: center;
+}
+
+.teams-page__content {
+  display: grid;
+  align-items: start;
 }
 
 .teams-page__actions {

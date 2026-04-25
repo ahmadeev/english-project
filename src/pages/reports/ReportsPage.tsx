@@ -1,4 +1,4 @@
-import { useDeferredValue, useEffect, useState } from 'react'
+import { useEffect, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { useReportsQuery } from '../../entities/report/api/queries.ts'
 import type {
@@ -10,6 +10,7 @@ import { ReportDetailsDialog } from '../../entities/report/ui/ReportDetailsDialo
 import { ReportsTable } from '../../entities/report/ui/ReportsTable.tsx'
 import { useGlobalFilters } from '../../features/filters/model/GlobalFiltersContext.tsx'
 import { ApiError } from '../../shared/api/ApiError.ts'
+import { useDebouncedValue } from '../../shared/lib/useDebouncedValue.ts'
 import { Button } from '../../shared/ui/Button/Button.tsx'
 import { Card } from '../../shared/ui/Card/Card.tsx'
 import { Field } from '../../shared/ui/Field/Field.tsx'
@@ -35,7 +36,7 @@ export function ReportsPage() {
   const [page, setPage] = useState(1)
   const [sortOrder, setSortOrder] = useState<SortOrder>('desc')
   const [selectedReport, setSelectedReport] = useState<ReportListItem>()
-  const deferredSearch = useDeferredValue(search)
+  const debouncedSearch = useDebouncedValue(search, 400)
 
   useEffect(() => {
     setPage(1)
@@ -47,54 +48,12 @@ export function ReportsPage() {
     to: filters.timeRange.to,
     teamId: filters.teamId === 'all' ? undefined : filters.teamId,
     status: status === 'all' ? undefined : status,
-    search: deferredSearch,
+    search: debouncedSearch,
     sortBy: 'sentAt',
     sortOrder,
     page,
     pageSize: REPORTS_PAGE_SIZE,
   })
-
-  if (reportsQuery.isPending) {
-    return (
-      <PageState
-        description="Loading submitted reports for the current role, team scope and time range."
-        title="Preparing reports"
-      />
-    )
-  }
-
-  if (reportsQuery.error instanceof ApiError) {
-    return (
-      <PageState
-        description={reportsQuery.error.message}
-        title={
-          reportsQuery.error.code === 'FORBIDDEN_SCOPE'
-            ? 'Restricted scope'
-            : 'Reports failed to load'
-        }
-        tone={reportsQuery.error.code === 'FORBIDDEN_SCOPE' ? 'restricted' : 'error'}
-      />
-    )
-  }
-
-  if (!reportsQuery.data || reportsQuery.data.items.length === 0) {
-    return (
-      <PageState
-        action={
-          <Button
-            onClick={() => {
-              navigate('/teams')
-            }}
-            variant="outline"
-          >
-            Open teams
-          </Button>
-        }
-        description="Reports sent from member details will appear here. Adjust the global team or date filters if you expect existing reports."
-        title="No reports yet"
-      />
-    )
-  }
 
   return (
     <div className="reports-page">
@@ -125,50 +84,88 @@ export function ReportsPage() {
         </Field>
       </Card>
 
-      <ReportsTable
-        items={reportsQuery.data.items}
-        onSelectReport={(report) => {
-          setSelectedReport(report)
-        }}
-        onSortChange={() => {
-          setPage(1)
-          setSortOrder((currentOrder) =>
-            currentOrder === 'asc' ? 'desc' : 'asc',
-          )
-        }}
-        sortBy="sentAt"
-        sortOrder={sortOrder}
-      />
+      <div className="reports-page__content">
+        {reportsQuery.isPending ? (
+          <PageState
+            description="Loading submitted reports for the current role, team scope and time range."
+            title="Preparing reports"
+          />
+        ) : reportsQuery.error instanceof ApiError ? (
+          <PageState
+            description={reportsQuery.error.message}
+            title={
+              reportsQuery.error.code === 'FORBIDDEN_SCOPE'
+                ? 'Restricted scope'
+                : 'Reports failed to load'
+            }
+            tone={reportsQuery.error.code === 'FORBIDDEN_SCOPE' ? 'restricted' : 'error'}
+          />
+        ) : !reportsQuery.data || reportsQuery.data.items.length === 0 ? (
+          <PageState
+            action={
+              <Button
+                onClick={() => {
+                  navigate('/teams')
+                }}
+                variant="outline"
+              >
+                Open teams
+              </Button>
+            }
+            description="Reports sent from member details will appear here. Adjust the global team, date or status filters if you expect existing reports."
+            title="No reports yet"
+          />
+        ) : (
+          <>
+            <ReportsTable
+              items={reportsQuery.data.items}
+              onSelectReport={(report) => {
+                setSelectedReport(report)
+              }}
+              onSortChange={() => {
+                setPage(1)
+                setSortOrder((currentOrder) =>
+                  currentOrder === 'asc' ? 'desc' : 'asc',
+                )
+              }}
+              sortBy="sentAt"
+              sortOrder={sortOrder}
+            />
 
-      {reportsQuery.data.total > reportsQuery.data.pageSize ? (
-        <div className="reports-page__pagination">
-          <Button
-            disabled={page === 1}
-            onClick={() => {
-              setPage((currentPage) => currentPage - 1)
-            }}
-            variant="ghost"
-          >
-            Previous
-          </Button>
-          <span>
-            Page {reportsQuery.data.page} of{' '}
-            {Math.max(
-              1,
-              Math.ceil(reportsQuery.data.total / reportsQuery.data.pageSize),
-            )}
-          </span>
-          <Button
-            disabled={page * reportsQuery.data.pageSize >= reportsQuery.data.total}
-            onClick={() => {
-              setPage((currentPage) => currentPage + 1)
-            }}
-            variant="ghost"
-          >
-            Next
-          </Button>
-        </div>
-      ) : null}
+            {reportsQuery.data.total > reportsQuery.data.pageSize ? (
+              <div className="reports-page__pagination">
+                <Button
+                  disabled={page === 1}
+                  onClick={() => {
+                    setPage((currentPage) => currentPage - 1)
+                  }}
+                  variant="ghost"
+                >
+                  Previous
+                </Button>
+                <span>
+                  Page {reportsQuery.data.page} of{' '}
+                  {Math.max(
+                    1,
+                    Math.ceil(reportsQuery.data.total / reportsQuery.data.pageSize),
+                  )}
+                </span>
+                <Button
+                  disabled={
+                    page * reportsQuery.data.pageSize >= reportsQuery.data.total
+                  }
+                  onClick={() => {
+                    setPage((currentPage) => currentPage + 1)
+                  }}
+                  variant="ghost"
+                >
+                  Next
+                </Button>
+              </div>
+            ) : null}
+          </>
+        )}
+      </div>
 
       <ReportDetailsDialog
         isOpen={Boolean(selectedReport)}
