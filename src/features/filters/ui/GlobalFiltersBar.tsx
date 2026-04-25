@@ -1,4 +1,4 @@
-import { useEffect } from 'react'
+import { useEffect, useMemo } from 'react'
 import { useMemberOptionsQuery } from '../../../entities/member/api/queries.ts'
 import { useTeamOptionsQuery } from '../../../entities/team/api/queries.ts'
 import { Field } from '../../../shared/ui/Field/Field.tsx'
@@ -13,7 +13,11 @@ const TIME_RANGE_OPTIONS = [
   { label: 'Custom range', value: 'custom' },
 ] as const
 
-export function GlobalFiltersBar() {
+interface GlobalFiltersBarProps {
+  showMemberFilter?: boolean
+}
+
+export function GlobalFiltersBar({ showMemberFilter = true }: GlobalFiltersBarProps) {
   const { filters, setCustomTimeRange, setMemberId, setTeamId, setTimePreset } =
     useGlobalFilters()
   const teamOptionsQuery = useTeamOptionsQuery()
@@ -21,15 +25,26 @@ export function GlobalFiltersBar() {
     teamId: filters.teamId === 'all' ? undefined : filters.teamId,
   })
 
-  const memberOptions = [
-    { label: 'All members', value: 'all' },
-    ...(memberOptionsQuery.data ?? []).map((member) => ({
-      label: member.name,
-      value: member.id,
-    })),
-  ]
+  const memberOptions = useMemo(
+    () => [
+      { label: 'All members', value: 'all' },
+      ...(memberOptionsQuery.data ?? []).map((member) => ({
+        label: member.name,
+        value: member.id,
+      })),
+    ],
+    [memberOptionsQuery.data],
+  )
 
   useEffect(() => {
+    if (!showMemberFilter) {
+      if (filters.memberId !== 'all') {
+        setMemberId('all')
+      }
+
+      return
+    }
+
     if (filters.memberId === 'all') {
       return
     }
@@ -41,7 +56,7 @@ export function GlobalFiltersBar() {
     if (!optionExists) {
       setMemberId('all')
     }
-  }, [filters.memberId, memberOptions, setMemberId])
+  }, [filters.memberId, memberOptions, setMemberId, showMemberFilter])
 
   return (
     <div className="global-filters-bar">
@@ -74,15 +89,17 @@ export function GlobalFiltersBar() {
         />
       </Field>
 
-      <Field label="Member">
-        <Select
-          onChange={(event) => {
-            setMemberId(event.target.value)
-          }}
-          options={memberOptions}
-          value={filters.memberId}
-        />
-      </Field>
+      {showMemberFilter ? (
+        <Field label="Member">
+          <Select
+            onChange={(event) => {
+              setMemberId(event.target.value)
+            }}
+            options={memberOptions}
+            value={filters.memberId}
+          />
+        </Field>
+      ) : null}
 
       {filters.timeRange.preset === 'custom' ? (
         <div className="global-filters-bar__custom-range">

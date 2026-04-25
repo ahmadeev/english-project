@@ -743,6 +743,7 @@ function getVisibleReports(teamId?: string) {
 
 function getReportsList(query: URLSearchParams): ReportListResponseDto {
   const teamId = query.get('teamId') ?? undefined
+  const memberId = query.get('memberId') ?? undefined
   const statuses = (query.get('status') ?? '')
     .split(',')
     .filter((status): status is ReportStatus =>
@@ -764,10 +765,12 @@ function getReportsList(query: URLSearchParams): ReportListResponseDto {
       const matchesStatus =
         statuses.length > 0 ? statuses.includes(report.status) : true
       const matchesSearch = member.name.toLowerCase().includes(search)
+      const matchesMember = memberId ? report.memberId === memberId : true
 
       return (
         matchesStatus &&
         matchesSearch &&
+        matchesMember &&
         sentTime >= fromTime &&
         sentTime <= toTime
       )

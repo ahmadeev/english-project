@@ -13,6 +13,7 @@ export async function getReports(
       from: filters.from,
       to: filters.to,
       teamId: filters.teamId,
+      memberId: filters.memberId,
       status: filters.statuses?.join(','),
       search: filters.search,
       sortBy: filters.sortBy,

@@ -45,6 +45,7 @@ function getPageCopy(pathname: string) {
 export function AppLayout() {
   const location = useLocation()
   const copy = getPageCopy(location.pathname)
+  const showMemberFilter = location.pathname !== '/teams'
   const [isSettingsDialogOpen, setIsSettingsDialogOpen] = useState(false)
 
   return (
@@ -101,7 +102,7 @@ export function AppLayout() {
           </header>
 
           <section className="app-layout__filters" aria-label="Global filters">
-            <GlobalFiltersBar />
+            <GlobalFiltersBar showMemberFilter={showMemberFilter} />
           </section>
 
           <section className="app-layout__content">

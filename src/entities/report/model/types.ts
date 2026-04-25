@@ -27,6 +27,7 @@ export interface ReportListFilters {
   from: string
   to: string
   teamId?: string
+  memberId?: string
   statuses?: ReportStatus[]
   search?: string
   sortBy: ReportSortField

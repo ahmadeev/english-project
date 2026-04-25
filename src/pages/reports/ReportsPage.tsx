@@ -78,13 +78,20 @@ export function ReportsPage() {
 
   useEffect(() => {
     setPage(1)
-  }, [filters.teamId, filters.timeRange.from, filters.timeRange.preset, filters.timeRange.to])
+  }, [
+    filters.memberId,
+    filters.teamId,
+    filters.timeRange.from,
+    filters.timeRange.preset,
+    filters.timeRange.to,
+  ])
 
   const reportsQuery = useReportsQuery({
     timePreset: filters.timeRange.preset,
     from: filters.timeRange.from,
     to: filters.timeRange.to,
     teamId: filters.teamId === 'all' ? undefined : filters.teamId,
+    memberId: filters.memberId === 'all' ? undefined : filters.memberId,
     statuses,
     search: debouncedSearch,
     sortBy,
@@ -161,6 +168,9 @@ export function ReportsPage() {
     setPage(1)
   }
 
+  const hasActiveReportFilters =
+    filters.memberId !== 'all' || statuses.length > 0 || search.length > 0
+
   return (
     <div className="reports-page">
       <Card className="reports-page__controls">
@@ -220,8 +230,12 @@ export function ReportsPage() {
                 Open teams
               </Button>
             }
-            description="Reports sent from member details will appear here. Adjust the global team, date or status filters if you expect existing reports."
-            title="No reports yet"
+            description={
+              hasActiveReportFilters
+                ? 'Adjust the member, search, date, team or status filters to broaden the report list.'
+                : 'Reports sent from member details will appear here. Adjust the global team, date or status filters if you expect existing reports.'
+            }
+            title={hasActiveReportFilters ? 'No results found' : 'No reports yet'}
           />
         ) : (
           <>
