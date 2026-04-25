@@ -1,0 +1,117 @@
+.reports-table {
+  display: grid;
+  gap: var(--space-2);
+}
+
+.reports-table__heading-button,
+.reports-table__heading-text {
+  color: var(--color-text-subtle);
+  font-size: var(--font-size-0);
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.reports-table__heading-button {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  min-height: auto;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.reports-table__heading-button:hover:not(:disabled),
+.reports-table__heading-button:focus-visible:not(:disabled) {
+  transform: none;
+  color: var(--color-text-strong);
+}
+
+.reports-table__heading-indicator {
+  color: var(--color-text-subtle);
+  font-size: 0.82em;
+  transition:
+    color var(--duration-fast),
+    transform var(--duration-fast);
+}
+
+.reports-table__heading-button:hover .reports-table__heading-indicator,
+.reports-table__heading-button:focus-visible .reports-table__heading-indicator {
+  color: var(--color-text-strong);
+  transform: translateY(-0.02rem);
+}
+
+.reports-table__row {
+  cursor: pointer;
+  transition: background-color var(--duration-fast);
+}
+
+.reports-table__row:hover {
+  background: rgba(181, 88, 57, 0.08);
+}
+
+.reports-table__member {
+  display: grid;
+  gap: var(--space-1);
+}
+
+.reports-table__member span {
+  color: var(--color-text-muted);
+  font-size: var(--font-size-1);
+}
+
+.reports-table__team {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.reports-table__avatar {
+  display: grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  flex: 0 0 auto;
+  border-radius: 50%;
+  background: rgba(181, 88, 57, 0.14);
+  color: var(--color-accent-strong);
+  font-family: var(--font-family-display);
+  font-size: var(--font-size-1);
+}
+
+.reports-table__status {
+  display: inline-flex;
+  align-items: center;
+  min-height: 1.85rem;
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-round);
+  padding: 0.2rem var(--space-3);
+  font-size: var(--font-size-1);
+  font-weight: 700;
+}
+
+.reports-table__status_delivered {
+  background: rgba(47, 109, 85, 0.12);
+  color: var(--color-success);
+}
+
+.reports-table__status_viewed {
+  background: rgba(181, 88, 57, 0.12);
+  color: var(--color-accent-strong);
+}
+
+.reports-table__status_ignored {
+  background: rgba(138, 127, 114, 0.14);
+  color: var(--color-text-muted);
+}
+
+.reports-table__meta {
+  margin: 0;
+  color: var(--color-text-subtle);
+  font-size: var(--font-size-1);
+  padding-inline: var(--space-1);
+}

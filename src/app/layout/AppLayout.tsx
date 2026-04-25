@@ -25,6 +25,15 @@ function getPageCopy(pathname: string) {
     }
   }
 
+  if (pathname === '/reports') {
+    return {
+      eyebrow: 'Reports',
+      title: 'Submitted issue trail',
+      description:
+        'Review delivered report signals by member, team, category and submission date.',
+    }
+  }
+
   return {
     eyebrow: 'Dashboard',
     title: 'Engineering pulse',

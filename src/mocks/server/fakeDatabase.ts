@@ -8,6 +8,11 @@ import type {
   MemberListResponseDto,
   MemberOptionsResponseDto,
 } from '../../entities/member/api/dto.ts'
+import type { ReportListResponseDto } from '../../entities/report/api/dto.ts'
+import type {
+  ReportCategory,
+  ReportStatus,
+} from '../../entities/report/model/types.ts'
 import type {
   TeamDetailDto,
   TeamListResponseDto,
@@ -51,6 +56,19 @@ interface MemberSeed {
   commitFrequencyPerDay: number
   issueRisk: MemberIssueRisk
   streakLabel: string
+}
+
+interface ReportSeed {
+  id: string
+  memberId: string
+  teamId: string
+  category: ReportCategory
+  description: string
+  anonymous: boolean
+  status: ReportStatus
+  sentAt: string
+  submittedByMemberId: string
+  viewedAt?: string
 }
 
 export class FakeServerError extends Error {
@@ -232,7 +250,9 @@ function buildMembers(teams: TeamSeed[]) {
 
 const teams = buildTeams()
 const members = buildMembers(teams)
+const CURRENT_TEAM_MEMBER_ID = 'member-0301'
 const reportedIssueKeys = new Set<string>()
+const reports: ReportSeed[] = buildReports()
 const exportHistory: JsonExportJobDto[] = [
   {
     export_id: 'export-20260420-004',
@@ -620,8 +640,164 @@ function getMemberOptions(teamId?: string): MemberOptionsResponseDto {
   }
 }
 
+function pickMemberById(memberId: string) {
+  const member = members.find((memberItem) => memberItem.id === memberId)
+
+  if (!member) {
+    throw new FakeServerError('MEMBER_NOT_FOUND', 'Member not found.', 404)
+  }
+
+  return member
+}
+
+function buildReports() {
+  const categories: ReportCategory[] = [
+    'review_delay',
+    'oversized_pr',
+    'low_commit_activity',
+    'collaboration_risk',
+  ]
+  const descriptions = [
+    'Review turnaround slowed down noticeably this week.',
+    'Pull requests are consistently landing above the expected review size.',
+    'Commit activity dropped below the weekly baseline.',
+    'Review load is concentrated and handoff quality is slipping.',
+  ]
+  const reportItems: ReportSeed[] = []
+
+  members.slice(0, 72).forEach((member, index) => {
+    const sentAt = shiftDays(REFERENCE_NOW, -((index % 21) + 1))
+
+    sentAt.setHours(9 + (index % 8), (index * 7) % 60, 0, 0)
+
+    reportItems.push({
+      id: `report-seed-${pad(index + 1)}`,
+      memberId: member.id,
+      teamId: member.teamId,
+      category: categories[index % categories.length],
+      description: descriptions[index % descriptions.length],
+      anonymous: index % 3 !== 0,
+      status: 'delivered',
+      sentAt: sentAt.toISOString(),
+      submittedByMemberId:
+        index % 9 === 0 ? CURRENT_TEAM_MEMBER_ID : `member-${pad((index % 12) + 1)}01`,
+    })
+  })
+
+  reportItems.unshift({
+    id: 'report-seed-current-member',
+    memberId: CURRENT_TEAM_MEMBER_ID,
+    teamId: 'team-03',
+    category: 'review_delay',
+    description: 'Review turnaround slowed down noticeably this week.',
+    anonymous: true,
+    status: 'delivered',
+    sentAt: '2026-04-20T10:20:00.000Z',
+    submittedByMemberId: CURRENT_TEAM_MEMBER_ID,
+  })
+
+  return reportItems
+}
+
+function getVisibleReports(teamId?: string) {
+  if (currentViewerRole === 'team_member') {
+    if (teamId) {
+      assertTeamAccess(teamId)
+    }
+
+    return reports.filter(
+      (report) => report.submittedByMemberId === CURRENT_TEAM_MEMBER_ID,
+    ).filter(
+      (report) => (teamId ? report.teamId === teamId : true),
+    )
+  }
+
+  const visibleTeamIds = getVisibleTeams(teamId).map((team) => team.id)
+
+  return reports.filter((report) => visibleTeamIds.includes(report.teamId))
+}
+
+function getReportsList(query: URLSearchParams): ReportListResponseDto {
+  const teamId = query.get('teamId') ?? undefined
+  const status = query.get('status') as ReportStatus | null
+  const search = (query.get('search') ?? '').toLowerCase()
+  const sortOrder = query.get('sortOrder') ?? 'desc'
+  const page = Number(query.get('page') ?? '1')
+  const pageSize = Number(query.get('pageSize') ?? '25')
+  const from = query.get('from') ?? toIsoDate(shiftDays(REFERENCE_NOW, -6))
+  const to = query.get('to') ?? toIsoDate(REFERENCE_NOW)
+  const fromTime = new Date(`${from}T00:00:00.000Z`).getTime()
+  const toTime = new Date(`${to}T23:59:59.999Z`).getTime()
+
+  const filteredReports = getVisibleReports(teamId)
+    .filter((report) => {
+      const member = pickMemberById(report.memberId)
+      const sentTime = new Date(report.sentAt).getTime()
+      const matchesStatus = status ? report.status === status : true
+      const matchesSearch = member.name.toLowerCase().includes(search)
+
+      return (
+        matchesStatus &&
+        matchesSearch &&
+        sentTime >= fromTime &&
+        sentTime <= toTime
+      )
+    })
+    .sort((leftReport, rightReport) => {
+      const factor = sortOrder === 'asc' ? 1 : -1
+
+      return (
+        (new Date(leftReport.sentAt).getTime() -
+          new Date(rightReport.sentAt).getTime()) *
+        factor
+      )
+    })
+
+  const startIndex = (page - 1) * pageSize
+  const items = filteredReports.slice(startIndex, startIndex + pageSize)
+
+  return {
+    items: items.map((report) => {
+      const member = pickMemberById(report.memberId)
+      const team = pickTeamById(report.teamId)
+
+      return {
+        id: report.id,
+        member: {
+          id: member.id,
+          name: member.name,
+          role: member.role,
+        },
+        team: {
+          id: team.id,
+          name: team.name,
+          avatar: team.avatar,
+        },
+        category: report.category,
+        description: report.description,
+        anonymous: report.anonymous,
+        status: report.status,
+        sent_at: report.sentAt,
+        viewed_at: report.viewedAt,
+      }
+    }),
+    page,
+    page_size: pageSize,
+    total: filteredReports.length,
+  }
+}
+
 function createIssueReport(input: ReportIssueInput) {
   assertTeamAccess(input.teamId)
+  const member = pickMemberById(input.memberId)
+
+  if (member.teamId !== input.teamId) {
+    throw new FakeServerError(
+      'MEMBER_TEAM_MISMATCH',
+      'Selected member does not belong to the selected team.',
+      400,
+    )
+  }
 
   const duplicateKey = [
     input.teamId,
@@ -640,8 +816,25 @@ function createIssueReport(input: ReportIssueInput) {
 
   reportedIssueKeys.add(duplicateKey)
 
+  const reportId = `report-${Date.now()}`
+
+  reports.unshift({
+    id: reportId,
+    memberId: input.memberId,
+    teamId: input.teamId,
+    category: input.category,
+    description: input.description,
+    anonymous: input.anonymous,
+    status: 'delivered',
+    sentAt: REFERENCE_NOW.toISOString(),
+    submittedByMemberId:
+      currentViewerRole === 'team_member'
+        ? CURRENT_TEAM_MEMBER_ID
+        : input.memberId,
+  })
+
   return {
-    report_id: `report-${Date.now()}`,
+    report_id: reportId,
     status: 'created' as const,
     submitted_at: REFERENCE_NOW.toISOString(),
   }
@@ -698,6 +891,7 @@ export const fakeDatabase = {
   getTeamOptions,
   getTeamMembers,
   getMemberOptions,
+  getReportsList,
   createIssueReport,
   createJsonExport,
   getExportHistory,

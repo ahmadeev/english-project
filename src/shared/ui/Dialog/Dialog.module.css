@@ -11,20 +11,26 @@
 .dialog__panel {
   width: min(100%, 40rem);
   max-height: min(88vh, 48rem);
-  overflow: auto;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
   border: 1px solid var(--color-border-strong);
   border-radius: var(--radius-xl);
   background: #fcfaf6;
   box-shadow: var(--shadow-strong);
-  padding: var(--space-6);
 }
 
 .dialog__header {
+  position: sticky;
+  top: 0;
+  z-index: 1;
   display: flex;
   align-items: flex-start;
   justify-content: space-between;
   gap: var(--space-4);
-  margin-bottom: var(--space-5);
+  border-bottom: 1px solid var(--color-border);
+  background: #fcfaf6;
+  padding: var(--space-6) var(--space-6) var(--space-5);
 }
 
 .dialog__close {
@@ -51,4 +57,10 @@
   margin: var(--space-2) 0 0;
   color: var(--color-text-muted);
   line-height: 1.6;
+}
+
+.dialog__body {
+  min-height: 0;
+  overflow: auto;
+  padding: var(--space-5) var(--space-6) var(--space-6);
 }

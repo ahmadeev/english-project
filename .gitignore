@@ -22,4 +22,7 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+helpers/plans/
+helpers/memory/
+helpers/output/
 !/helpers/references/api.md

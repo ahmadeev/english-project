@@ -88,7 +88,7 @@ export function Dialog({
           </Button>
         </div>
 
-        {children}
+        <div className={styles.dialog__body}>{children}</div>
       </div>
     </div>
   )

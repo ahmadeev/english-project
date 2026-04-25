@@ -15,4 +15,9 @@ export const NAVIGATION_ITEMS: NavigationItem[] = [
     label: 'Teams',
     eyebrow: 'Comparisons',
   },
+  {
+    href: '/reports',
+    label: 'Reports',
+    eyebrow: 'Follow-up',
+  },
 ]
