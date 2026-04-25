@@ -1,17 +1,19 @@
 .analytics-kpi-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(10.5rem, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr));
   gap: var(--space-3);
 }
 
 .analytics-kpi-grid__card {
   display: grid;
-  gap: var(--space-2);
+  grid-template-rows: auto auto minmax(1.3rem, auto) auto;
+  align-content: start;
+  gap: var(--space-3);
   border: 1px solid var(--color-border);
   border-radius: var(--radius-xl);
   background: rgba(255, 255, 255, 0.66);
-  min-height: 0;
-  padding: var(--space-3) var(--space-4);
+  min-height: 10.25rem;
+  padding: var(--space-4);
   box-shadow: var(--shadow-soft);
 }
 
@@ -24,18 +26,65 @@
 .analytics-kpi-grid__label,
 .analytics-kpi-grid__trend {
   margin: 0;
+  color: var(--color-text-subtle);
   font-size: var(--font-size-0);
+  font-weight: 700;
   letter-spacing: 0.14em;
   text-transform: uppercase;
 }
 
+.analytics-kpi-grid__metric {
+  display: inline-flex;
+  align-items: baseline;
+  gap: var(--space-2);
+  min-width: 0;
+  margin: 0;
+  white-space: nowrap;
+}
+
 .analytics-kpi-grid__value {
+  color: var(--color-text-strong);
   font-family: var(--font-family-display);
-  font-size: clamp(1.5rem, 4vw, 2.4rem);
+  font-size: 2.72rem;
+  font-weight: 700;
+  letter-spacing: 0;
+  line-height: 0.9;
+}
+
+.analytics-kpi-grid__unit {
+  color: var(--color-text-subtle);
+  font-size: var(--font-size-1);
+  font-weight: 700;
+  line-height: 1;
 }
 
 .analytics-kpi-grid__signal {
   margin: 0;
+  color: var(--color-text-muted);
   font-size: var(--font-size-1);
   line-height: 1.5;
+}
+
+.analytics-kpi-grid__card_emphasis .analytics-kpi-grid__label,
+.analytics-kpi-grid__card_emphasis .analytics-kpi-grid__trend,
+.analytics-kpi-grid__card_emphasis .analytics-kpi-grid__unit {
+  color: rgba(245, 239, 232, 0.64);
+}
+
+.analytics-kpi-grid__card_emphasis .analytics-kpi-grid__value {
+  color: #fff8ef;
+}
+
+.analytics-kpi-grid__card_emphasis .analytics-kpi-grid__signal {
+  color: rgba(245, 239, 232, 0.78);
+}
+
+@media (max-width: 520px) {
+  .analytics-kpi-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .analytics-kpi-grid__value {
+    font-size: 2.35rem;
+  }
 }

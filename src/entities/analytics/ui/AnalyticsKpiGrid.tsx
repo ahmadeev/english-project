@@ -11,18 +11,22 @@ export function AnalyticsKpiGrid({ summary }: AnalyticsKpiGridProps) {
     {
       label: 'Total PRs',
       value: summary.totalPullRequests.toString(),
+      unit: 'PRs',
     },
     {
       label: 'Avg review time',
-      value: `${formatMetricValue(summary.averageReviewTimeHours)}h`,
+      value: formatMetricValue(summary.averageReviewTimeHours),
+      unit: 'hrs',
     },
     {
       label: 'Avg PR size',
-      value: `${Math.round(summary.averagePullRequestSize)} lines`,
+      value: Math.round(summary.averagePullRequestSize).toString(),
+      unit: 'lines',
     },
     {
       label: 'Commit frequency',
-      value: `${formatMetricValue(summary.commitFrequencyPerDay)} / day`,
+      value: formatMetricValue(summary.commitFrequencyPerDay),
+      unit: '/ day',
     },
   ]
 
@@ -38,7 +42,10 @@ export function AnalyticsKpiGrid({ summary }: AnalyticsKpiGridProps) {
           }
         >
           <p className="analytics-kpi-grid__label">{item.label}</p>
-          <strong className="analytics-kpi-grid__value">{item.value}</strong>
+          <p className="analytics-kpi-grid__metric" aria-label={`${item.value} ${item.unit}`}>
+            <strong className="analytics-kpi-grid__value">{item.value}</strong>
+            <span className="analytics-kpi-grid__unit">{item.unit}</span>
+          </p>
           {index === 0 ? (
             <p className="analytics-kpi-grid__signal">{summary.signalLabel}</p>
           ) : null}
