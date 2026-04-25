@@ -15,8 +15,11 @@ export function ActivityTimeline({ points }: ActivityTimelineProps) {
     >
       <LineChart
         data={points.map((point) => ({
+          commits: point.commits,
+          date: point.date,
           label: point.label,
-          value: point.commits,
+          merges: point.merges,
+          pullRequests: point.pullRequests,
         }))}
       />
       <div className="activity-timeline__ledger">

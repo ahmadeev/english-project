@@ -1,35 +1,15 @@
 .barChart {
-  display: grid;
-  gap: var(--space-3);
-  align-content: start;
-}
-
-.barChart__item {
-  display: grid;
-  gap: var(--space-1);
-}
-
-.barChart__meta {
-  display: flex;
-  justify-content: space-between;
-  gap: var(--space-2);
-  color: var(--color-text);
-  font-size: var(--font-size-1);
-}
-
-.barChart__meta strong {
-  color: var(--color-text-strong);
-}
-
-.barChart__rail {
-  height: 0.72rem;
-  border-radius: var(--radius-round);
-  background: rgba(48, 40, 32, 0.1);
+  height: 16rem;
+  min-height: 16rem;
   overflow: hidden;
+  border: 1px solid rgba(73, 52, 38, 0.08);
+  border-radius: calc(var(--radius-lg) - 0.1rem);
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.5), rgba(255, 255, 255, 0.18)),
+    rgba(217, 181, 103, 0.08);
+  padding: var(--space-2);
 }
 
-.barChart__fill {
-  height: 100%;
-  border-radius: var(--radius-round);
-  background: linear-gradient(90deg, var(--color-accent), var(--color-highlight));
+.barChart :global(.recharts-cartesian-axis-tick text) {
+  white-space: nowrap;
 }

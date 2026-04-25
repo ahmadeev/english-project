@@ -1,11 +1,11 @@
 .lineChart {
   display: grid;
-  gap: var(--space-2);
 }
 
 .lineChart__plot {
   display: grid;
-  min-height: 15rem;
+  height: 17.5rem;
+  min-height: 17.5rem;
   align-items: center;
   overflow: hidden;
   border: 1px solid rgba(73, 52, 38, 0.08);
@@ -16,34 +16,6 @@
   padding: var(--space-2);
 }
 
-.lineChart__canvas {
-  width: 100%;
-  height: 100%;
-  min-height: 13.75rem;
-  overflow: hidden;
-}
-
-.lineChart__line {
-  fill: none;
-  stroke: var(--color-accent);
-  stroke-linecap: round;
-  stroke-linejoin: round;
-  stroke-width: 2;
-}
-
-.lineChart__dot {
-  fill: var(--color-highlight);
-  stroke: var(--color-text-strong);
-  stroke-width: 0.45;
-}
-
-.lineChart__labels {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(2.4rem, 1fr));
-  gap: var(--space-1);
-  color: var(--color-text-subtle);
-  font-size: var(--font-size-0);
-  letter-spacing: 0.12em;
-  text-align: center;
-  text-transform: uppercase;
+.lineChart__plot :global(.recharts-cartesian-axis-tick text) {
+  white-space: nowrap;
 }
