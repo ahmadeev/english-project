@@ -1,0 +1,43 @@
+.sortIcon {
+  position: relative;
+  display: inline-block;
+  width: 0.76rem;
+  height: 0.86rem;
+  flex: 0 0 0.76rem;
+  vertical-align: -0.12em;
+}
+
+.sortIcon::before,
+.sortIcon::after {
+  position: absolute;
+  left: 50%;
+  width: 0.42rem;
+  height: 0.42rem;
+  border-right: 1.5px solid currentColor;
+  border-bottom: 1.5px solid currentColor;
+  content: "";
+  opacity: 0.28;
+  transition:
+    opacity var(--duration-fast),
+    transform var(--duration-fast);
+}
+
+.sortIcon::before {
+  top: 0.02rem;
+  transform: translateX(-50%) rotate(225deg);
+}
+
+.sortIcon::after {
+  bottom: 0.02rem;
+  transform: translateX(-50%) rotate(45deg);
+}
+
+.sortIcon_asc::before,
+.sortIcon_desc::after {
+  opacity: 1;
+}
+
+.sortIcon_inactive::before,
+.sortIcon_inactive::after {
+  opacity: 0.36;
+}

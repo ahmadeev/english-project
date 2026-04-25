@@ -1,4 +1,5 @@
 import { Button } from '../../../shared/ui/Button/Button.tsx'
+import { SortIcon } from '../../../shared/ui/SortIcon/SortIcon.tsx'
 import { Table } from '../../../shared/ui/Table/Table.tsx'
 import { TEAM_HEALTH_LABELS } from '../lib/formatters.ts'
 import type {
@@ -25,12 +26,8 @@ export function TeamsTable({
 }: TeamsTableProps) {
   const sortLabel = sortOrder === 'asc' ? 'ascending' : 'descending'
 
-  function getSortIndicator(field: TeamSortField) {
-    if (sortBy !== field) {
-      return '<>'
-    }
-
-    return sortOrder === 'asc' ? '^' : 'v'
+  function getSortDirection(field: TeamSortField) {
+    return sortBy === field ? sortOrder : 'inactive'
   }
 
   return (
@@ -46,9 +43,7 @@ export function TeamsTable({
                 variant="ghost"
               >
                 Team
-                <span className="teams-table__heading-indicator" aria-hidden="true">
-                  {getSortIndicator('name')}
-                </span>
+                <SortIcon direction={getSortDirection('name')} />
               </Button>
             </th>
             <th>
@@ -62,9 +57,7 @@ export function TeamsTable({
                 variant="ghost"
               >
                 Velocity
-                <span className="teams-table__heading-indicator" aria-hidden="true">
-                  {getSortIndicator('velocity')}
-                </span>
+                <SortIcon direction={getSortDirection('velocity')} />
               </Button>
             </th>
             <th>
@@ -75,9 +68,7 @@ export function TeamsTable({
                 variant="ghost"
               >
                 Completion
-                <span className="teams-table__heading-indicator" aria-hidden="true">
-                  {getSortIndicator('completionRate')}
-                </span>
+                <SortIcon direction={getSortDirection('completionRate')} />
               </Button>
             </th>
             <th>
@@ -88,9 +79,7 @@ export function TeamsTable({
                 variant="ghost"
               >
                 Cycle time
-                <span className="teams-table__heading-indicator" aria-hidden="true">
-                  {getSortIndicator('cycleTime')}
-                </span>
+                <SortIcon direction={getSortDirection('cycleTime')} />
               </Button>
             </th>
             <th>

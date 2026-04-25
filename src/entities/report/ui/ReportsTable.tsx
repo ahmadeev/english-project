@@ -1,4 +1,5 @@
 import { Button } from '../../../shared/ui/Button/Button.tsx'
+import { SortIcon } from '../../../shared/ui/SortIcon/SortIcon.tsx'
 import { Table } from '../../../shared/ui/Table/Table.tsx'
 import {
   formatReportDate,
@@ -28,7 +29,7 @@ export function ReportsTable({
   sortOrder,
 }: ReportsTableProps) {
   const sortLabel = sortOrder === 'asc' ? 'ascending' : 'descending'
-  const dateIndicator = sortBy === 'sentAt' && sortOrder === 'asc' ? '^' : 'v'
+  const dateSortDirection = sortBy === 'sentAt' ? sortOrder : 'inactive'
 
   return (
     <div className="reports-table">
@@ -52,9 +53,7 @@ export function ReportsTable({
                 variant="ghost"
               >
                 Sent
-                <span className="reports-table__heading-indicator" aria-hidden="true">
-                  {dateIndicator}
-                </span>
+                <SortIcon direction={dateSortDirection} />
               </Button>
             </th>
             <th>

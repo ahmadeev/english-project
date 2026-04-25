@@ -31,20 +31,6 @@
   color: var(--color-text-strong);
 }
 
-.teams-table__heading-indicator {
-  color: var(--color-text-subtle);
-  font-size: 0.82em;
-  transition:
-    color var(--duration-fast),
-    transform var(--duration-fast);
-}
-
-.teams-table__heading-button:hover .teams-table__heading-indicator,
-.teams-table__heading-button:focus-visible .teams-table__heading-indicator {
-  color: var(--color-text-strong);
-  transform: translateY(-0.02rem);
-}
-
 .teams-table__row {
   cursor: pointer;
   transition: background-color var(--duration-fast);
