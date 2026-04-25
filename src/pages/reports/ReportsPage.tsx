@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { useNavigate, useSearchParams } from 'react-router-dom'
 import { useReportsQuery } from '../../entities/report/api/queries.ts'
 import type {
@@ -70,6 +70,11 @@ export function ReportsPage() {
   )
   const [selectedReport, setSelectedReport] = useState<ReportListItem>()
   const debouncedSearch = useDebouncedValue(search, 400)
+  const searchRef = useRef(search)
+  const debouncedSearchRef = useRef(debouncedSearch)
+
+  searchRef.current = search
+  debouncedSearchRef.current = debouncedSearch
 
   useEffect(() => {
     setPage(1)
@@ -95,26 +100,26 @@ export function ReportsPage() {
     const nextSortOrder = getSortOrder(searchParams.get('order'))
     const nextPage = getPage(searchParams.get('page'))
 
-    if (nextSearch !== search) {
-      setSearch(nextSearch)
-    }
+    const hasPendingSearchInput = searchRef.current !== debouncedSearchRef.current
 
-    if (nextStatuses.join(',') !== statuses.join(',')) {
-      setStatuses(nextStatuses)
-    }
-
-    if (nextSortBy !== sortBy) {
-      setSortBy(nextSortBy)
-    }
-
-    if (nextSortOrder !== sortOrder) {
-      setSortOrder(nextSortOrder)
-    }
-
-    if (nextPage !== page) {
-      setPage(nextPage)
-    }
-  }, [page, search, searchParams, sortBy, sortOrder, statuses])
+    setSearch((currentSearch) =>
+      hasPendingSearchInput || currentSearch === nextSearch
+        ? currentSearch
+        : nextSearch,
+    )
+    setStatuses((currentStatuses) =>
+      nextStatuses.join(',') === currentStatuses.join(',')
+        ? currentStatuses
+        : nextStatuses,
+    )
+    setSortBy((currentSortBy) =>
+      currentSortBy === nextSortBy ? currentSortBy : nextSortBy,
+    )
+    setSortOrder((currentSortOrder) =>
+      currentSortOrder === nextSortOrder ? currentSortOrder : nextSortOrder,
+    )
+    setPage((currentPage) => (currentPage === nextPage ? currentPage : nextPage))
+  }, [searchParams])
 
   useEffect(() => {
     setSearchParams((currentSearchParams) => {

@@ -251,6 +251,7 @@ function buildMembers(teams: TeamSeed[]) {
 const teams = buildTeams()
 const members = buildMembers(teams)
 const CURRENT_TEAM_MEMBER_ID = 'member-0301'
+const HEATMAP_DAY_LABELS = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun']
 const reportedIssueKeys = new Set<string>()
 const reports: ReportSeed[] = buildReports()
 const exportHistory: JsonExportJobDto[] = [
@@ -359,6 +360,10 @@ function createDateLabel(date: string) {
   )
 }
 
+function getHeatmapDayIndex(date: Date) {
+  return (date.getDay() + 6) % 7
+}
+
 function pickTeamById(teamId: string) {
   const team = teams.find((teamItem) => teamItem.id === teamId)
 
@@ -450,7 +455,11 @@ function getActivity(query: URLSearchParams): AnalyticsActivityDto {
 }
 
 function getDistribution(query: URLSearchParams): AnalyticsDistributionDto {
+  const from = query.get('from') ?? toIsoDate(shiftDays(REFERENCE_NOW, -6))
+  const to = query.get('to') ?? toIsoDate(REFERENCE_NOW)
+  const days = getDaysBetween(from, to)
   const scopeSeed = getSeedFromId(query.get('memberId') ?? query.get('teamId') ?? undefined)
+  const periodMultiplier = days / 7
   const ranges = [
     [0, 99],
     [100, 199],
@@ -465,7 +474,10 @@ function getDistribution(query: URLSearchParams): AnalyticsDistributionDto {
       label: `${rangeStart}-${rangeEnd}`,
       range_start: rangeStart,
       range_end: rangeEnd,
-      count: 3 + ((scopeSeed + index * 4) % 16),
+      count: Math.max(
+        1,
+        Math.round((3 + ((scopeSeed + index * 4 + days) % 16)) * periodMultiplier),
+      ),
     })),
   }
 }
@@ -473,24 +485,36 @@ function getDistribution(query: URLSearchParams): AnalyticsDistributionDto {
 function getHeatmap(query: URLSearchParams): AnalyticsHeatmapDto {
   const from = query.get('from') ?? toIsoDate(shiftDays(REFERENCE_NOW, -6))
   const to = query.get('to') ?? toIsoDate(REFERENCE_NOW)
-  const days = Math.min(14, getDaysBetween(from, to))
+  const days = getDaysBetween(from, to)
   const slots = ['07:00', '09:00', '11:00', '13:00', '15:00', '17:00', '19:00']
   const scopeSeed = getSeedFromId(query.get('memberId') ?? query.get('teamId') ?? undefined)
-  const cells = Array.from({ length: days }, (_, dayIndex) => {
-    const date = toIsoDate(shiftDays(new Date(from), dayIndex))
-    const dayLabel = createDateLabel(date)
+  const countsByDayAndSlot = HEATMAP_DAY_LABELS.map(() =>
+    slots.map(() => 0),
+  )
 
-    return slots.map((slotLabel, slotIndex) => {
-      const count = (scopeSeed + dayIndex * 3 + slotIndex * 2) % 8
+  for (let dayIndex = 0; dayIndex < days; dayIndex += 1) {
+    const date = shiftDays(new Date(from), dayIndex)
+    const weekdayIndex = getHeatmapDayIndex(date)
+
+    slots.forEach((_, slotIndex) => {
+      countsByDayAndSlot[weekdayIndex][slotIndex] +=
+        (scopeSeed + dayIndex * 3 + slotIndex * 2) % 8
+    })
+  }
+
+  const maxCount = Math.max(...countsByDayAndSlot.flat(), 1)
+  const cells = HEATMAP_DAY_LABELS.flatMap((dayLabel, dayIndex) =>
+    slots.map((slotLabel, slotIndex) => {
+      const count = countsByDayAndSlot[dayIndex][slotIndex]
 
       return {
         day_label: dayLabel,
         slot_label: slotLabel,
         count,
-        intensity: round(count / 8, 2),
+        intensity: round(count / maxCount, 2),
       }
-    })
-  }).flat()
+    }),
+  )
 
   return { cells }
 }

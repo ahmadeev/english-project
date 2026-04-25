@@ -6,14 +6,12 @@ import { PrSizeDistribution } from '../../entities/analytics/ui/PrSizeDistributi
 import { useViewerContextQuery } from '../../entities/viewer/api/queries.ts'
 import { ExportPanel } from '../../features/export-data/ui/ExportPanel.tsx'
 import { useGlobalFilters } from '../../features/filters/model/GlobalFiltersContext.tsx'
-import { usePerformanceMode } from '../../features/performance-mode/model/PerformanceModeContext.tsx'
 import { ApiError } from '../../shared/api/ApiError.ts'
 import { PageState } from '../../shared/ui/PageState/PageState.tsx'
 import './DashboardPage.css'
 
 export function DashboardPage() {
   const { filters } = useGlobalFilters()
-  const { isPerformanceMode } = usePerformanceMode()
   const viewerContextQuery = useViewerContextQuery()
   const analyticsFilters = {
     timePreset: filters.timeRange.preset,
@@ -75,9 +73,6 @@ export function DashboardPage() {
     )
   }
 
-  const heatmapCells = isPerformanceMode
-    ? heatmapQuery.data.slice(0, 21)
-    : heatmapQuery.data
   const exportDisabled =
     viewerContextQuery.data?.restrictedActions.includes('export_json') ?? false
 
@@ -89,7 +84,7 @@ export function DashboardPage() {
 
         <div className="dashboard-page__secondary">
           <PrSizeDistribution buckets={distributionQuery.data} />
-          <CommitHeatmap cells={heatmapCells} />
+          <CommitHeatmap cells={heatmapQuery.data} />
         </div>
       </div>
 

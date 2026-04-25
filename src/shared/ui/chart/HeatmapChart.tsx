@@ -22,8 +22,39 @@ interface HeatmapChartProps {
   cells: HeatmapCellItem[]
 }
 
+interface HeatmapChartPoint extends HeatmapCellItem {
+  id: string
+  x: string
+  y: string
+  z: number
+}
+
+interface HeatmapTooltipProps {
+  active?: boolean
+  payload?: Array<{
+    payload?: HeatmapChartPoint
+  }>
+}
+
+function HeatmapTooltip({ active, payload }: HeatmapTooltipProps) {
+  const cell = payload?.[0]?.payload
+
+  if (!active || !cell) {
+    return null
+  }
+
+  return (
+    <div className={styles.heatmap__tooltip}>
+      <span className={styles.heatmap__tooltipLabel}>
+        {cell.dayLabel} at {cell.slotLabel}
+      </span>
+      <strong>{cell.count} commits</strong>
+    </div>
+  )
+}
+
 export function HeatmapChart({ cells }: HeatmapChartProps) {
-  const chartData = cells.map((cell, index) => ({
+  const chartData: HeatmapChartPoint[] = cells.map((cell, index) => ({
     ...cell,
     id: `${cell.dayLabel}-${cell.slotLabel}-${index}`,
     x: cell.slotLabel,
@@ -55,12 +86,8 @@ export function HeatmapChart({ cells }: HeatmapChartProps) {
           />
           <ZAxis dataKey="z" range={[72, 180]} />
           <Tooltip
+            content={<HeatmapTooltip />}
             cursor={{ stroke: 'rgba(181, 88, 57, 0.22)', strokeWidth: 1 }}
-            formatter={(_, __, item) => {
-              const payload = item.payload as HeatmapCellItem
-
-              return [`${payload.count} commits`, 'Activity']
-            }}
           />
           <Scatter data={chartData} name="Commits" shape="square">
             {chartData.map((cell) => (

@@ -17,7 +17,7 @@
 .table th,
 .table td {
   border-bottom: 1px solid var(--color-border);
-  padding: 0.92rem var(--space-2);
+  padding: 0.92rem var(--space-4);
   text-align: left;
   vertical-align: top;
 }

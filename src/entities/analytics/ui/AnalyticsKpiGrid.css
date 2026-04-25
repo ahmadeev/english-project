@@ -1,18 +1,17 @@
 .analytics-kpi-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr));
+  align-items: start;
   gap: var(--space-3);
 }
 
 .analytics-kpi-grid__card {
   display: grid;
-  grid-template-rows: auto auto minmax(1.3rem, auto) auto;
   align-content: start;
   gap: var(--space-3);
   border: 1px solid var(--color-border);
   border-radius: var(--radius-xl);
   background: rgba(255, 255, 255, 0.66);
-  min-height: 10.25rem;
   padding: var(--space-4);
   box-shadow: var(--shadow-soft);
 }

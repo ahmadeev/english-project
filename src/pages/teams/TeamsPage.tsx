@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { useNavigate, useSearchParams } from 'react-router-dom'
 import { useTeamsQuery } from '../../entities/team/api/queries.ts'
 import type { SortOrder, TeamSortField } from '../../entities/team/model/types.ts'
@@ -52,6 +52,12 @@ export function TeamsPage() {
     getSortOrder(searchParams.get('order')),
   )
   const debouncedSearch = useDebouncedValue(search, 400)
+  const searchRef = useRef(search)
+  const debouncedSearchRef = useRef(debouncedSearch)
+
+  searchRef.current = search
+  debouncedSearchRef.current = debouncedSearch
+
   const teamFilters = {
     timePreset: filters.timeRange.preset,
     from: filters.timeRange.from,
@@ -72,22 +78,21 @@ export function TeamsPage() {
     const nextSortOrder = getSortOrder(searchParams.get('order'))
     const nextPage = getPage(searchParams.get('page'))
 
-    if (nextSearch !== search) {
-      setSearch(nextSearch)
-    }
+    const hasPendingSearchInput = searchRef.current !== debouncedSearchRef.current
 
-    if (nextSortBy !== sortBy) {
-      setSortBy(nextSortBy)
-    }
-
-    if (nextSortOrder !== sortOrder) {
-      setSortOrder(nextSortOrder)
-    }
-
-    if (nextPage !== page) {
-      setPage(nextPage)
-    }
-  }, [page, search, searchParams, sortBy, sortOrder])
+    setSearch((currentSearch) =>
+      hasPendingSearchInput || currentSearch === nextSearch
+        ? currentSearch
+        : nextSearch,
+    )
+    setSortBy((currentSortBy) =>
+      currentSortBy === nextSortBy ? currentSortBy : nextSortBy,
+    )
+    setSortOrder((currentSortOrder) =>
+      currentSortOrder === nextSortOrder ? currentSortOrder : nextSortOrder,
+    )
+    setPage((currentPage) => (currentPage === nextPage ? currentPage : nextPage))
+  }, [searchParams])
 
   useEffect(() => {
     setSearchParams((currentSearchParams) => {

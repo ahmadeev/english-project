@@ -13,3 +13,20 @@
 .heatmap :global(.recharts-cartesian-axis-tick text) {
   white-space: nowrap;
 }
+
+.heatmap__tooltip {
+  display: grid;
+  gap: 0.2rem;
+  border: 1px solid rgba(73, 52, 38, 0.12);
+  border-radius: var(--radius-md);
+  background: rgba(255, 252, 247, 0.96);
+  color: var(--color-text-strong);
+  padding: var(--space-2) var(--space-3);
+  box-shadow: var(--shadow-soft);
+}
+
+.heatmap__tooltipLabel {
+  color: var(--color-text-subtle);
+  font-size: var(--font-size-0);
+  font-weight: 700;
+}
