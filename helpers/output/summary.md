@@ -37,7 +37,8 @@ This is still a frontend-first MVP with a mocked backend in browser dev mode.
   - `helpers/references/api.md`
 
 Important constraint from the current work session:
-- Code, tests, build, lint, app runtime, dependency install and git commands were not run.
+- `npm run check` was run on 2026-04-26 and currently fails with two TypeScript errors.
+- Build, lint, tests, app runtime, browser checks, dependency install and git commands were not run.
 - `helpers/references/` was not edited because project instructions mark it read-only.
 
 ## Current State
@@ -63,6 +64,7 @@ Important constraint from the current work session:
 - Dashboard:
   - KPI cards with stronger metric typography and inline secondary units
   - Recharts activity timeline
+  - activity timeline now shows period summary instead of a duplicated daily ledger
   - Recharts PR size distribution
   - Recharts commit heatmap
   - JSON export panel
@@ -83,7 +85,8 @@ Important constraint from the current work session:
   - new `/reports` page and sidebar item
   - table of submitted reports
   - filters always visible and sticky above content
-  - URL-synced `search`, multi-status `status=delivered,viewed`, `sort`, `order`, `page`
+  - global `memberId` filtering is wired into report list queries
+  - URL-synced `search`, `memberId`, multi-status `status=delivered,viewed`, `sort`, `order`, `page`
   - row click opens details modal
   - empty state stays below filters
 - System settings modal:
@@ -210,6 +213,15 @@ Important constraint from the current work session:
   - 30-day activity axis shows reduced tick density
   - X-axis labels use date format like `Apr 15`
   - axis label wrapping is explicitly discouraged by CSS
+  - activity details below the graph summarize the selected period instead of duplicating daily PR/merge values
+  - PR size distribution and commit heatmap now use the selected time filter in mock data
+  - commit heatmap tooltip was replaced with a single custom tooltip row
+- Global filters:
+  - member filter is hidden on Teams overview because team search by member is out of scope
+  - member filter remains active for Dashboard, Team details and Reports
+- Reports:
+  - global `memberId` filter is passed through report API and fake database filtering
+  - active report filters now produce `No results found` instead of the generic empty state
 - Tables:
   - shared `SortIcon` added
   - inactive/asc/desc sort states supported
@@ -239,7 +251,9 @@ Important constraint from the current work session:
 
 ## Known Risks And Unverified Areas
 
-- Code was not run.
+- `npm run check` currently fails:
+  - `src/features/filters/model/GlobalFiltersContext.tsx(12,7)` passes `string | null` where `TimePreset | null` is required.
+  - `src/mocks/server/fakeDatabase.ts(308,5)` returns broad `string[]` restricted actions where `RestrictedActionDto[]` is required.
 - Build was not run.
 - Lint was not run.
 - Tests were not run.
@@ -247,6 +261,8 @@ Important constraint from the current work session:
 - `package-lock.json` was only minimally updated at the root dependency entry; full lockfile resolution is still required.
 - Browser behavior after the latest UI passes is not verified.
 - `git status` could not be checked earlier because `git` was not available in the current shell environment.
+- Code review artifact:
+  - `helpers/output/code-review-2026-04-26.md`
 
 Areas that most likely need runtime verification first:
 
@@ -268,6 +284,7 @@ Areas that most likely need runtime verification first:
   - browser back/forward updates UI
   - global filters do not delete local params
   - local page changes do not delete global params
+  - search input URL sync during the debounce window needs focused browser verification
 - Search behavior:
   - Teams search focus remains stable
   - Reports search focus remains stable
@@ -290,6 +307,8 @@ Areas that most likely need runtime verification first:
   - mouse interaction
   - keyboard interaction
   - dropdown positioning
+- Teams CSV export should be checked against active team scope; static review found it does not pass `teamId`.
+- Team details should be checked with a member filter that yields no rows; static review found no dedicated empty state.
 
 ## Improvement Proposals
 
