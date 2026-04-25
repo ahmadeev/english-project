@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { useNavigate, useParams } from 'react-router-dom'
+import { useNavigate, useParams, useSearchParams } from 'react-router-dom'
 import { useTeamDetailQuery } from '../../entities/team/api/queries.ts'
 import { TeamSpotlight } from '../../entities/team/ui/TeamSpotlight.tsx'
 import { useTeamMembersQuery } from '../../entities/member/api/queries.ts'
@@ -16,14 +16,37 @@ import { PageState } from '../../shared/ui/PageState/PageState.tsx'
 import { Select } from '../../shared/ui/Select/Select.tsx'
 import './TeamDetailsPage.css'
 
+const MEMBER_SORT_FIELDS: MemberSortField[] = [
+  'commitFrequency',
+  'name',
+  'prSize',
+  'reviewLoad',
+  'reviewTime',
+]
+
+function getMemberSortField(value: string | null): MemberSortField {
+  return MEMBER_SORT_FIELDS.includes(value as MemberSortField)
+    ? (value as MemberSortField)
+    : 'reviewLoad'
+}
+
+function getSortOrder(value: string | null): 'asc' | 'desc' {
+  return value === 'asc' ? 'asc' : 'desc'
+}
+
 export function TeamDetailsPage() {
   const navigate = useNavigate()
   const params = useParams()
+  const [searchParams, setSearchParams] = useSearchParams()
   const teamId = params.teamId ?? ''
   const { filters, setTeamId } = useGlobalFilters()
   const viewerContextQuery = useViewerContextQuery()
-  const [sortBy, setSortBy] = useState<MemberSortField>('reviewLoad')
-  const [sortOrder, setSortOrder] = useState<'asc' | 'desc'>('desc')
+  const [sortBy, setSortBy] = useState<MemberSortField>(() =>
+    getMemberSortField(searchParams.get('sort')),
+  )
+  const [sortOrder, setSortOrder] = useState<'asc' | 'desc'>(() =>
+    getSortOrder(searchParams.get('order')),
+  )
   const [activeMemberId, setActiveMemberId] = useState('')
   const [isDialogOpen, setIsDialogOpen] = useState(false)
   const detailQuery = useTeamDetailQuery(teamId, {
@@ -49,9 +72,36 @@ export function TeamDetailsPage() {
 
   useEffect(() => {
     if (filters.teamId !== 'all' && filters.teamId !== teamId) {
-      navigate(`/teams/${filters.teamId}`)
+      navigate({
+        pathname: `/teams/${filters.teamId}`,
+        search: searchParams.toString(),
+      })
     }
-  }, [filters.teamId, navigate, teamId])
+  }, [filters.teamId, navigate, searchParams, teamId])
+
+  useEffect(() => {
+    const nextSortBy = getMemberSortField(searchParams.get('sort'))
+    const nextSortOrder = getSortOrder(searchParams.get('order'))
+
+    if (nextSortBy !== sortBy) {
+      setSortBy(nextSortBy)
+    }
+
+    if (nextSortOrder !== sortOrder) {
+      setSortOrder(nextSortOrder)
+    }
+  }, [searchParams, sortBy, sortOrder])
+
+  useEffect(() => {
+    setSearchParams((currentSearchParams) => {
+      const nextSearchParams = new URLSearchParams(currentSearchParams)
+
+      nextSearchParams.set('sort', sortBy)
+      nextSearchParams.set('order', sortOrder)
+
+      return nextSearchParams
+    }, { replace: true })
+  }, [setSearchParams, sortBy, sortOrder])
 
   const pageError = detailQuery.error ?? membersQuery.error
 

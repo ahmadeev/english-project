@@ -1,9 +1,10 @@
 import { useEffect, useState } from 'react'
-import { useNavigate } from 'react-router-dom'
+import { useNavigate, useSearchParams } from 'react-router-dom'
 import { useReportsQuery } from '../../entities/report/api/queries.ts'
 import type {
   ReportListItem,
-  ReportStatusFilter,
+  ReportSortField,
+  ReportStatus,
   SortOrder,
 } from '../../entities/report/model/types.ts'
 import { ReportDetailsDialog } from '../../entities/report/ui/ReportDetailsDialog.tsx'
@@ -15,26 +16,58 @@ import { Button } from '../../shared/ui/Button/Button.tsx'
 import { Card } from '../../shared/ui/Card/Card.tsx'
 import { Field } from '../../shared/ui/Field/Field.tsx'
 import { PageState } from '../../shared/ui/PageState/PageState.tsx'
-import { Select } from '../../shared/ui/Select/Select.tsx'
 import { TextInput } from '../../shared/ui/TextInput/TextInput.tsx'
 import './ReportsPage.css'
 
 const STATUS_OPTIONS = [
-  { label: 'All statuses', value: 'all' },
   { label: 'Delivered', value: 'delivered' },
   { label: 'Viewed', value: 'viewed' },
   { label: 'Ignored', value: 'ignored' },
 ] as const
 
 const REPORTS_PAGE_SIZE = 25
+const REPORT_STATUSES: ReportStatus[] = ['delivered', 'viewed', 'ignored']
+const REPORT_SORT_FIELDS: ReportSortField[] = ['sentAt']
+
+function getReportStatuses(value: string | null): ReportStatus[] {
+  return (value ?? '')
+    .split(',')
+    .filter((status): status is ReportStatus =>
+      REPORT_STATUSES.includes(status as ReportStatus),
+    )
+}
+
+function getReportSortField(value: string | null): ReportSortField {
+  return REPORT_SORT_FIELDS.includes(value as ReportSortField)
+    ? (value as ReportSortField)
+    : 'sentAt'
+}
+
+function getSortOrder(value: string | null): SortOrder {
+  return value === 'asc' ? 'asc' : 'desc'
+}
+
+function getPage(value: string | null) {
+  const page = Number(value ?? '1')
+
+  return Number.isFinite(page) && page > 0 ? page : 1
+}
 
 export function ReportsPage() {
   const navigate = useNavigate()
+  const [searchParams, setSearchParams] = useSearchParams()
   const { filters } = useGlobalFilters()
-  const [search, setSearch] = useState('')
-  const [status, setStatus] = useState<ReportStatusFilter>('all')
-  const [page, setPage] = useState(1)
-  const [sortOrder, setSortOrder] = useState<SortOrder>('desc')
+  const [search, setSearch] = useState(searchParams.get('search') ?? '')
+  const [statuses, setStatuses] = useState<ReportStatus[]>(() =>
+    getReportStatuses(searchParams.get('status')),
+  )
+  const [page, setPage] = useState(() => getPage(searchParams.get('page')))
+  const [sortBy, setSortBy] = useState<ReportSortField>(() =>
+    getReportSortField(searchParams.get('sort')),
+  )
+  const [sortOrder, setSortOrder] = useState<SortOrder>(() =>
+    getSortOrder(searchParams.get('order')),
+  )
   const [selectedReport, setSelectedReport] = useState<ReportListItem>()
   const debouncedSearch = useDebouncedValue(search, 400)
 
@@ -47,13 +80,81 @@ export function ReportsPage() {
     from: filters.timeRange.from,
     to: filters.timeRange.to,
     teamId: filters.teamId === 'all' ? undefined : filters.teamId,
-    status: status === 'all' ? undefined : status,
+    statuses,
     search: debouncedSearch,
-    sortBy: 'sentAt',
+    sortBy,
     sortOrder,
     page,
     pageSize: REPORTS_PAGE_SIZE,
   })
+
+  useEffect(() => {
+    const nextSearch = searchParams.get('search') ?? ''
+    const nextStatuses = getReportStatuses(searchParams.get('status'))
+    const nextSortBy = getReportSortField(searchParams.get('sort'))
+    const nextSortOrder = getSortOrder(searchParams.get('order'))
+    const nextPage = getPage(searchParams.get('page'))
+
+    if (nextSearch !== search) {
+      setSearch(nextSearch)
+    }
+
+    if (nextStatuses.join(',') !== statuses.join(',')) {
+      setStatuses(nextStatuses)
+    }
+
+    if (nextSortBy !== sortBy) {
+      setSortBy(nextSortBy)
+    }
+
+    if (nextSortOrder !== sortOrder) {
+      setSortOrder(nextSortOrder)
+    }
+
+    if (nextPage !== page) {
+      setPage(nextPage)
+    }
+  }, [page, search, searchParams, sortBy, sortOrder, statuses])
+
+  useEffect(() => {
+    setSearchParams((currentSearchParams) => {
+      const nextSearchParams = new URLSearchParams(currentSearchParams)
+
+      if (debouncedSearch) {
+        nextSearchParams.set('search', debouncedSearch)
+      } else {
+        nextSearchParams.delete('search')
+      }
+
+      if (statuses.length > 0) {
+        nextSearchParams.set('status', statuses.join(','))
+      } else {
+        nextSearchParams.delete('status')
+      }
+
+      nextSearchParams.set('sort', sortBy)
+      nextSearchParams.set('order', sortOrder)
+
+      if (page > 1) {
+        nextSearchParams.set('page', String(page))
+      } else {
+        nextSearchParams.delete('page')
+      }
+
+      return nextSearchParams
+    }, { replace: true })
+  }, [debouncedSearch, page, setSearchParams, sortBy, sortOrder, statuses])
+
+  function toggleStatus(status: ReportStatus) {
+    setStatuses((currentStatuses) => {
+      if (currentStatuses.includes(status)) {
+        return currentStatuses.filter((currentStatus) => currentStatus !== status)
+      }
+
+      return [...currentStatuses, status]
+    })
+    setPage(1)
+  }
 
   return (
     <div className="reports-page">
@@ -69,19 +170,21 @@ export function ReportsPage() {
           />
         </Field>
 
-        <Field label="Status">
-          <Select
-            onChange={(event) => {
-              setStatus(event.target.value as ReportStatusFilter)
-              setPage(1)
-            }}
-            options={STATUS_OPTIONS.map((option) => ({
-              label: option.label,
-              value: option.value,
-            }))}
-            value={status}
-          />
-        </Field>
+        <fieldset className="reports-page__status-filter">
+          <legend>Status</legend>
+          {STATUS_OPTIONS.map((option) => (
+            <label key={option.value}>
+              <input
+                checked={statuses.includes(option.value)}
+                onChange={() => {
+                  toggleStatus(option.value)
+                }}
+                type="checkbox"
+              />
+              <span>{option.label}</span>
+            </label>
+          ))}
+        </fieldset>
       </Card>
 
       <div className="reports-page__content">
@@ -128,7 +231,7 @@ export function ReportsPage() {
                   currentOrder === 'asc' ? 'desc' : 'asc',
                 )
               }}
-              sortBy="sentAt"
+              sortBy={sortBy}
               sortOrder={sortOrder}
             />
 

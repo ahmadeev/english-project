@@ -24,11 +24,20 @@
   display: flex;
   gap: var(--space-3);
   align-items: center;
+  min-width: 0;
 }
 
 .member-metrics-list__identity div {
   display: grid;
   gap: var(--space-1);
+  min-width: 0;
+}
+
+.member-metrics-list__identity strong,
+.member-metrics-list__identity span:last-child {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .member-metrics-list__identity span:last-child,
@@ -42,10 +51,19 @@
   place-items: center;
   width: 2.7rem;
   height: 2.7rem;
+  aspect-ratio: 1 / 1;
+  flex: 0 0 2.7rem;
+  overflow: hidden;
   border-radius: 50%;
   background: rgba(181, 88, 57, 0.14);
   color: var(--color-accent-strong);
   font-family: var(--font-family-display);
+}
+
+.member-metrics-list__avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
 }
 
 .member-metrics-list__risk {

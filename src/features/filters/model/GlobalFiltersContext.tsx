@@ -71,21 +71,45 @@ export function GlobalFiltersProvider({
   }, [])
 
   useEffect(() => {
-    const nextSearchParams = new URLSearchParams()
+    const nextFilters = getInitialFilters(searchParams)
 
-    nextSearchParams.set('timePreset', filters.timeRange.preset)
-    nextSearchParams.set('from', filters.timeRange.from)
-    nextSearchParams.set('to', filters.timeRange.to)
+    setFilters((currentFilters) => {
+      if (
+        currentFilters.timeRange.preset === nextFilters.timeRange.preset &&
+        currentFilters.timeRange.from === nextFilters.timeRange.from &&
+        currentFilters.timeRange.to === nextFilters.timeRange.to &&
+        currentFilters.teamId === nextFilters.teamId &&
+        currentFilters.memberId === nextFilters.memberId
+      ) {
+        return currentFilters
+      }
 
-    if (filters.teamId !== 'all') {
-      nextSearchParams.set('teamId', filters.teamId)
-    }
+      return nextFilters
+    })
+  }, [searchParams])
 
-    if (filters.memberId !== 'all') {
-      nextSearchParams.set('memberId', filters.memberId)
-    }
+  useEffect(() => {
+    setSearchParams((currentSearchParams) => {
+      const nextSearchParams = new URLSearchParams(currentSearchParams)
 
-    setSearchParams(nextSearchParams, { replace: true })
+      nextSearchParams.set('timePreset', filters.timeRange.preset)
+      nextSearchParams.set('from', filters.timeRange.from)
+      nextSearchParams.set('to', filters.timeRange.to)
+
+      if (filters.teamId !== 'all') {
+        nextSearchParams.set('teamId', filters.teamId)
+      } else {
+        nextSearchParams.delete('teamId')
+      }
+
+      if (filters.memberId !== 'all') {
+        nextSearchParams.set('memberId', filters.memberId)
+      } else {
+        nextSearchParams.delete('memberId')
+      }
+
+      return nextSearchParams
+    }, { replace: true })
   }, [filters, setSearchParams])
 
   return (

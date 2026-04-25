@@ -8,7 +8,6 @@ export type ReportCategory =
 
 export type ReportStatus = 'delivered' | 'ignored' | 'viewed'
 export type ReportSortField = 'sentAt'
-export type ReportStatusFilter = 'all' | ReportStatus
 export type SortOrder = 'asc' | 'desc'
 
 export interface ReportMember {
@@ -28,7 +27,7 @@ export interface ReportListFilters {
   from: string
   to: string
   teamId?: string
-  status?: ReportStatus
+  statuses?: ReportStatus[]
   search?: string
   sortBy: ReportSortField
   sortOrder: SortOrder

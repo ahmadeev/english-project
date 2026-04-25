@@ -1,5 +1,5 @@
-import { useState } from 'react'
-import { useNavigate } from 'react-router-dom'
+import { useEffect, useState } from 'react'
+import { useNavigate, useSearchParams } from 'react-router-dom'
 import { useTeamsQuery } from '../../entities/team/api/queries.ts'
 import type { SortOrder, TeamSortField } from '../../entities/team/model/types.ts'
 import { TeamsTable } from '../../entities/team/ui/TeamsTable.tsx'
@@ -15,14 +15,42 @@ import { PageState } from '../../shared/ui/PageState/PageState.tsx'
 import { TextInput } from '../../shared/ui/TextInput/TextInput.tsx'
 import './TeamsPage.css'
 
+const TEAM_SORT_FIELDS: TeamSortField[] = [
+  'completionRate',
+  'cycleTime',
+  'name',
+  'velocity',
+]
+
+function getTeamSortField(value: string | null): TeamSortField {
+  return TEAM_SORT_FIELDS.includes(value as TeamSortField)
+    ? (value as TeamSortField)
+    : 'velocity'
+}
+
+function getSortOrder(value: string | null): SortOrder {
+  return value === 'asc' ? 'asc' : 'desc'
+}
+
+function getPage(value: string | null) {
+  const page = Number(value ?? '1')
+
+  return Number.isFinite(page) && page > 0 ? page : 1
+}
+
 export function TeamsPage() {
   const navigate = useNavigate()
+  const [searchParams, setSearchParams] = useSearchParams()
   const { filters } = useGlobalFilters()
   const viewerContextQuery = useViewerContextQuery()
-  const [search, setSearch] = useState('')
-  const [page, setPage] = useState(1)
-  const [sortBy, setSortBy] = useState<TeamSortField>('velocity')
-  const [sortOrder, setSortOrder] = useState<SortOrder>('desc')
+  const [search, setSearch] = useState(searchParams.get('search') ?? '')
+  const [page, setPage] = useState(() => getPage(searchParams.get('page')))
+  const [sortBy, setSortBy] = useState<TeamSortField>(() =>
+    getTeamSortField(searchParams.get('sort')),
+  )
+  const [sortOrder, setSortOrder] = useState<SortOrder>(() =>
+    getSortOrder(searchParams.get('order')),
+  )
   const debouncedSearch = useDebouncedValue(search, 400)
   const teamFilters = {
     timePreset: filters.timeRange.preset,
@@ -37,6 +65,52 @@ export function TeamsPage() {
   }
   const teamsQuery = useTeamsQuery(teamFilters)
   const exportTeamsCsvMutation = useExportTeamsCsvMutation(teamFilters)
+
+  useEffect(() => {
+    const nextSearch = searchParams.get('search') ?? ''
+    const nextSortBy = getTeamSortField(searchParams.get('sort'))
+    const nextSortOrder = getSortOrder(searchParams.get('order'))
+    const nextPage = getPage(searchParams.get('page'))
+
+    if (nextSearch !== search) {
+      setSearch(nextSearch)
+    }
+
+    if (nextSortBy !== sortBy) {
+      setSortBy(nextSortBy)
+    }
+
+    if (nextSortOrder !== sortOrder) {
+      setSortOrder(nextSortOrder)
+    }
+
+    if (nextPage !== page) {
+      setPage(nextPage)
+    }
+  }, [page, search, searchParams, sortBy, sortOrder])
+
+  useEffect(() => {
+    setSearchParams((currentSearchParams) => {
+      const nextSearchParams = new URLSearchParams(currentSearchParams)
+
+      if (debouncedSearch) {
+        nextSearchParams.set('search', debouncedSearch)
+      } else {
+        nextSearchParams.delete('search')
+      }
+
+      nextSearchParams.set('sort', sortBy)
+      nextSearchParams.set('order', sortOrder)
+
+      if (page > 1) {
+        nextSearchParams.set('page', String(page))
+      } else {
+        nextSearchParams.delete('page')
+      }
+
+      return nextSearchParams
+    }, { replace: true })
+  }, [debouncedSearch, page, setSearchParams, sortBy, sortOrder])
 
   return (
     <div className="teams-page">
